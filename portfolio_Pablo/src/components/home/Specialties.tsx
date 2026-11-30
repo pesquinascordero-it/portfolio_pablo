@@ -12,7 +12,7 @@ const specialtiesConfig: Specialty[] = [
   {
     titleLine1: 'Desarrollo',
     titleLine2: 'Backend y APIs',
-    color: '#8b3dff',
+    color: '#4fd1e0',
     icon: '</>',
     description:
       'APIs REST en Java y Node.js, con validación de datos, gestión de errores y bases de datos relacionales.',
@@ -20,7 +20,7 @@ const specialtiesConfig: Specialty[] = [
   {
     titleLine1: 'Testing',
     titleLine2: 'y QA',
-    color: '#4fd1e0',
+    color: '#ff7a59',
     icon: '[✓]',
     description:
       'Automaticé pruebas de regresión en Java durante mis prácticas en Acciona, ejecutadas desde Jenkins.',
@@ -28,7 +28,7 @@ const specialtiesConfig: Specialty[] = [
   {
     titleLine1: 'Cloud',
     titleLine2: 'y despliegue',
-    color: '#f97316',
+    color: '#f5a524',
     icon: '{⚙}',
     description:
       'Monitorización de microservicios en AWS y proyectos propios desplegados en mi servidor Linux.',

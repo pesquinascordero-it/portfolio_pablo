@@ -54,7 +54,7 @@
 
 .cv-role {
   font: 600 1.05rem / 1.2 var(--mono);
-  color: var(--neon-violet);
+  color: var(--neon-cyan);
   margin: 0;
 }
 
@@ -81,10 +81,10 @@
   }
 
   &:is(a:hover) {
-    color: var(--neon-violet);
+    color: var(--neon-cyan);
 
     svg {
-      color: var(--neon-violet);
+      color: var(--neon-cyan);
     }
   }
 }
@@ -160,7 +160,7 @@
 
 .cv-lang-level {
   font: 13px / 1 var(--mono);
-  color: var(--neon-violet);
+  color: var(--neon-cyan);
 }
 
 /* ── HABILIDADES ── */
@@ -353,8 +353,8 @@
 }
 
 .cv-project-badge--academic {
-  color: var(--neon-violet);
-  border: 1px solid var(--neon-violet);
+  color: var(--neon-cyan);
+  border: 1px solid var(--neon-cyan);
   background: rgba(165, 180, 252, 0.08);
 }
 

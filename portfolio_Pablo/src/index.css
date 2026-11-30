@@ -20,17 +20,19 @@
   /* Layout heights */
   --header-h: 65px;
 
-  /* Paleta rediseño: turquesa + morado */
-  --neon-cyan: #4fd1e0;        /* turquesa: menú activo, logo, filtros, TOC */
-  --neon-pink: #8b3dff;        /* morado: botones primary, barras */
-  --neon-violet: #a78bfa;      /* violeta claro: acento secundario */
-  --neon-yellow: #c4b5fd;      /* lavanda: código inline */
-  --accent-dark: #4a1278;      /* morado oscuro: cabecera de puesto */
-  --accent-orange: #f97316;    /* naranja: especialidades */
+  /* Paleta rediseño: turquesa + coral + ámbar */
+  --neon-cyan: #4fd1e0;        /* turquesa: principal, menú activo, logo, filtros, TOC */
+  --neon-pink: #4fd1e0;        /* aliás: turquesa (compatibilidad) */
+  --turquesa-dark: #2a9fae;    /* turquesa oscuro: hover, fondos suaves */
+  --coral: #ff7a59;            /* coral: cursor, detalles Testing */
+  --amber: #f5a524;            /* ámbar: Cloud */
+  --neon-yellow: #c4b5fd;      /* lavanda: código inline (mantiene) */
+  --accent-dark: #2a2a2a;      /* gris oscuro: cabecera de puesto, barras */
+  --accent-orange: #f5a524;    /* ámbar (alias) */
 
   --border: rgba(255, 255, 255, 0.1);
   --glow-cyan: 0 0 8px rgba(79, 209, 224, 0.5), 0 0 24px rgba(79, 209, 224, 0.2);
-  --glow-pink: 0 0 8px rgba(139, 61, 255, 0.5), 0 0 24px rgba(139, 61, 255, 0.2);
+  --glow-pink: 0 0 8px rgba(79, 209, 224, 0.5), 0 0 24px rgba(79, 209, 224, 0.2);
 
   --heading: 'Poppins', system-ui, sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
@@ -48,8 +50,8 @@ body {
   margin: 0;
   min-height: 100svh;
   background:
-    radial-gradient(circle at 15% 0%, rgba(79, 209, 224, 0.08), transparent 50%),
-    radial-gradient(circle at 85% 100%, rgba(139, 61, 255, 0.1), transparent 50%),
+    radial-gradient(circle at 15% 0%, rgba(79, 209, 224, 0.06), transparent 50%),
+    radial-gradient(circle at 85% 100%, rgba(42, 159, 174, 0.04), transparent 50%),
     var(--bg);
   background-attachment: fixed;
 }
@@ -61,7 +63,7 @@ body {
 }
 
 ::selection {
-  background: var(--neon-pink);
+  background: var(--neon-cyan);
   color: var(--text-h);
 }
 
@@ -123,16 +125,16 @@ code {
   letter-spacing: 0.1em;
   text-transform: uppercase;
   text-decoration: none;
-  color: var(--neon-pink);
+  color: var(--neon-cyan);
   background: transparent;
-  border: 1px solid var(--neon-pink);
+  border: 1px solid var(--neon-cyan);
   border-radius: 2px;
-  box-shadow: 0 0 10px rgba(139, 61, 255, 0.2);
+  box-shadow: 0 0 10px rgba(79, 209, 224, 0.2);
   transition: box-shadow 0.2s, background 0.2s, color 0.2s;
 
   &:hover {
-    background: rgba(139, 61, 255, 0.12);
-    box-shadow: var(--glow-pink);
+    background: rgba(79, 209, 224, 0.12);
+    box-shadow: var(--glow-cyan);
   }
 
   &:focus-visible {
@@ -142,14 +144,14 @@ code {
 }
 
 .btn-primary {
-  color: var(--text-h);
-  background: var(--neon-pink);
-  border-color: var(--neon-pink);
-  box-shadow: var(--glow-pink);
+  color: #111111;
+  background: var(--neon-cyan);
+  border-color: var(--neon-cyan);
+  box-shadow: var(--glow-cyan);
 
   &:hover {
-    background: #a855f7;
-    box-shadow: 0 0 12px rgba(139, 61, 255, 0.7), 0 0 32px rgba(139, 61, 255, 0.35);
+    background: var(--turquesa-dark);
+    box-shadow: 0 0 12px rgba(79, 209, 224, 0.7), 0 0 32px rgba(79, 209, 224, 0.35);
   }
 }
 
@@ -160,8 +162,8 @@ code {
   transition: border-color 0.2s, box-shadow 0.2s;
 
   &:hover {
-    border-color: var(--neon-pink);
-    box-shadow: var(--glow-pink);
+    border-color: var(--neon-cyan);
+    box-shadow: var(--glow-cyan);
   }
 }
 
@@ -169,6 +171,6 @@ code {
   font: 500 13px/1 var(--mono);
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: var(--neon-pink);
+  color: var(--neon-cyan);
   margin-bottom: 16px;
 }
