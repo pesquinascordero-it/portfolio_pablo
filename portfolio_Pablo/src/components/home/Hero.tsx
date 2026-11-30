@@ -102,15 +102,6 @@ public class CompraService {
   }
 }
 
-@RestController
-@RequestMapping("/api/aforo")
-public class AforoController {
-  @GetMapping
-  public ResponseEntity<AforoDTO> getAforo() {
-    return ResponseEntity.ok(service.getAforo());
-  }
-}
-
 app.get('/aforo', (req, res) => {
   const libres = biblioteca.getAforo();
   res.json({ libre: libres });
@@ -131,24 +122,12 @@ public class AforoEstadio {
     }
     return false;
   }
-}
-
-@Test
-void testVentaExitosa() {
-  assertTrue(aforo.venderButaca());
-  assertEquals(4, aforo.getDisponibles());
-}
-
-function validateEmail(email) {
-  const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  return regex.test(email);
 }`
 
   return (
     <section className="home-hero">
       <div className="hero-background" aria-hidden="true">
         <div className="hero-bg-sphere">
-          {codeBackground}
           {codeBackground}
           {codeBackground}
         </div>
