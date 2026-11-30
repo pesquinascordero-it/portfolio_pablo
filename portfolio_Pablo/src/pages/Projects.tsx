@@ -26,11 +26,11 @@ function Projects() {
       .replace(/[\u0300-\u036f]/g, '')
   }
 
-  // Obtener todos los tools únicos (sin duplicados, alfabéticamente)
+  // Obtener todos los tools únicos (sin duplicados, alfabéticamente sin distinguir mayúsculas)
   const availableTools = useMemo(() => {
     const tools = new Set<string>()
     projects.forEach((p) => p.tools.forEach((t) => tools.add(t)))
-    return Array.from(tools).sort()
+    return Array.from(tools).sort((a, b) => a.localeCompare(b, 'es', { sensitivity: 'base' }))
   }, [])
 
   // Filtrar proyectos

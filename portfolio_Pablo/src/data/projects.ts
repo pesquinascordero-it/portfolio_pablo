@@ -10,7 +10,7 @@ export interface Project {
   demo?: string // enlace a la demo
 }
 
-export const projects: Project[] = [
+const projectsData: Project[] = [
   {
     slug: 'biblioteca-api',
     title: 'API REST Biblioteca',
@@ -49,3 +49,9 @@ export const projects: Project[] = [
     repo: 'https://github.com/pesquinascordero-it/portfolio_pablo',
   },
 ]
+
+// Ordenar proyectos por fecha descendente (más reciente primero).
+// Mantiene el orden actual cuando dos proyectos tienen la misma fecha (stable sort).
+export const projects: Project[] = [...projectsData].sort((a, b) => {
+  return new Date(b.date).getTime() - new Date(a.date).getTime()
+})

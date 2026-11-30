@@ -61,6 +61,77 @@ export const education = [
 ]
 
 export const languages = [
-  { name: 'Español', level: 'Nativo' },
+  { name: 'Español', level: 'nativo' },
   { name: 'Inglés', level: 'B2' },
+]
+
+export interface CvProject {
+  title: string
+  tools: string[]
+  type: 'Personal' | 'Académico'
+  bullets: string[]
+  repo?: string
+  demo?: string
+  slug?: string
+}
+
+export const cvProjects: CvProject[] = [
+  {
+    title: 'API REST de venta de entradas',
+    tools: ['Java', 'Spring Boot', 'Maven'],
+    type: 'Personal',
+    bullets: [
+      'API REST con Spring Boot (JSON, POST/GET, códigos HTTP 201/409) que demuestra la inyección de dependencias y los ciclos de vida de los beans (singleton, request, prototype).',
+      'Control de concurrencia con synchronized para evitar la sobreventa.',
+    ],
+    repo: 'https://github.com/pesquinascordero-it/venta-entradas-spring',
+    slug: 'venta-entradas-spring',
+  },
+  {
+    title: 'API REST de biblioteca',
+    tools: ['JavaScript', 'Node.js', 'HTML', 'CSS'],
+    type: 'Personal',
+    bullets: [
+      'API REST en Node.js para gestionar los libros de una biblioteca: crear, consultar, editar y borrar.',
+      'Con filtros, búsqueda, ordenación, paginación y validación de datos, conectada a una página web.',
+      'Desplegada en un VPS Linux con Caddy (HTTPS), systemd y un script de despliegue en Bash.',
+    ],
+    repo: 'https://github.com/pesquinascordero-it/biblioteca-api',
+    demo: 'https://biblioteca.pabloesquinas.es',
+    slug: 'biblioteca-api',
+  },
+  {
+    title: 'TFG: Machine Learning para identificar la vía ALT en datos genómicos tumorales',
+    tools: ['Python', 'pandas', 'scikit-learn', 'XGBoost', 'LightGBM', 'Optuna', 'SHAP', 'TabPFN'],
+    type: 'Académico',
+    bullets: [
+      'Analicé con Python datos clínicos y genómicos de 4.535 pacientes y comparé distintos modelos de Machine Learning para predecir la actividad ALT en tumores.',
+    ],
+    repo: 'https://github.com/pesquinascordero-it/tfg-machine-learning-alt',
+    slug: 'tfg-machine-learning-alt',
+  },
+  {
+    title: 'Escáner de exposición IoT',
+    tools: ['Python', 'Shodan API', 'Telegram Bot API', 'ML'],
+    type: 'Académico',
+    bullets: [
+      'Servicio en Python que consulta la API de Shodan, clasifica el riesgo de dispositivos IoT expuestos con un modelo de ML y notifica por Telegram; incluye honeypot y dashboard.',
+    ],
+  },
+  {
+    title: 'Rastreador forense de wallets blockchain',
+    tools: ['Python', 'APIs on-chain', 'Telegram Bot API'],
+    type: 'Académico',
+    bullets: [
+      'Servicio que integra APIs on-chain en tiempo real para rastrear wallets sospechosas en varias blockchains y generar informes forenses automáticos.',
+    ],
+  },
+  {
+    title: 'Crawler de Dark Web con alertas',
+    tools: ['Python', 'Tor', 'regex', 'Telegram Bot API'],
+    type: 'Académico',
+    bullets: [
+      'Crawler que enruta tráfico por Tor, extrae dominios .onion con regex y envía alertas automáticas al móvil.',
+    ],
+  },
 ]

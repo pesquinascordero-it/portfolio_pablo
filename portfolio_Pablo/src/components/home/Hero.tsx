@@ -1,7 +1,7 @@
 import { Link } from 'react-router'
 import { homeDefinition } from '../../data/home'
 import { profile } from '../../data/cv'
-import photo from '../../assets/pablo-cutout.png'
+import photo from '../../assets/pablo-cutout.webp'
 
 function Hero() {
 
