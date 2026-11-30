@@ -67,12 +67,12 @@
   }
 
   &:hover {
-    border-color: var(--neon-cyan);
-    color: var(--neon-cyan);
+    border-color: #ff7a59;
+    color: #ff7a59;
     transform: translateY(-2px);
 
     svg {
-      color: var(--neon-cyan);
+      color: #ff7a59;
     }
   }
 

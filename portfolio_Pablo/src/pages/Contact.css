@@ -53,7 +53,7 @@
     transition: color 0.2s;
 
     &:hover {
-      color: var(--neon-pink);
+      color: #ff7a59;
       text-decoration: underline;
     }
   }
@@ -61,8 +61,8 @@
 
 /* ---------- Formulario ---------- */
 .contact-form-wrapper {
-  background: rgba(139, 61, 255, 0.08);
-  border: 1px solid var(--neon-pink);
+  background: rgba(255, 122, 89, 0.08);
+  border: 1px solid #ff7a59;
   border-radius: 8px;
   padding: 40px;
 }

@@ -5,7 +5,7 @@
   width: 44px;
   height: 44px;
   background: white;
-  color: var(--neon-pink);
+  color: #ff7a59;
   border: none;
   border-radius: 2px;
   font: 700 24px/1 var(--heading);
@@ -23,7 +23,7 @@
   }
 
   &:hover {
-    background: var(--neon-pink);
+    background: #ff7a59;
     color: white;
   }
 

@@ -65,14 +65,12 @@ function Cv() {
 
       {/* 2. PERFIL */}
       <section className="cv-section">
-        <div className="section-label">// perfil</div>
         <h3 className="cv-section-title">Perfil profesional</h3>
         <p className="cv-profile-text">{profile.summary}</p>
       </section>
 
       {/* 3. FORMACIÓN E IDIOMAS */}
       <section className="cv-section">
-        <div className="section-label">// educación</div>
         <h3 className="cv-section-title">Formación e Idiomas</h3>
         {education.map((item) => (
           <div key={item.title} className="cv-edu-item">
@@ -95,7 +93,6 @@ function Cv() {
 
       {/* 4. HABILIDADES */}
       <section className="cv-section">
-        <div className="section-label">// habilidades</div>
         <h3 className="cv-section-title">Habilidades técnicas</h3>
         <div className="cv-skills-table">
           {skills.map((group) => (
@@ -113,7 +110,6 @@ function Cv() {
 
       {/* 5. EXPERIENCIA */}
       <section className="cv-section">
-        <div className="section-label">// experiencia</div>
         <h3 className="cv-section-title">Experiencia profesional</h3>
         <div className="cv-timeline">
           {experience.map((job) => (
@@ -141,7 +137,6 @@ function Cv() {
 
       {/* 6. PROYECTOS */}
       <section className="cv-section">
-        <div className="section-label">// proyectos</div>
         <h3 className="cv-section-title">Proyectos</h3>
         <div className="cv-projects-list">
           {cvProjects.map((project) => (

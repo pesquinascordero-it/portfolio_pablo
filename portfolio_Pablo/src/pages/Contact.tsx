@@ -74,7 +74,6 @@ function Contact() {
     <section className="contact-page">
       <div className="contact-grid">
         <div className="contact-info">
-          <div className="section-label">// contacto</div>
           <h1>Hablemos</h1>
           <p className="contact-intro">¿Hablamos? Escríbeme o encuéntrame en las redes.</p>
           <ul className="contact-list">
