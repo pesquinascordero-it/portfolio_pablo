@@ -148,7 +148,7 @@ function Projects() {
                 {project.cover ? (
                   <img
                     src={project.cover}
-                    alt={project.title}
+                    alt={`Portada del proyecto ${project.title}`}
                     className="project-card-cover"
                     loading="lazy"
                   />

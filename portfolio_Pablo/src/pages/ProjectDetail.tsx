@@ -79,7 +79,7 @@ function ProjectDetail() {
       </header>
 
       {project.cover && (
-        <img src={project.cover} alt={project.title} className="project-detail-cover" />
+        <img src={project.cover} alt={`Portada del proyecto ${project.title}`} className="project-detail-cover" />
       )}
 
       <div className="project-detail-body">
