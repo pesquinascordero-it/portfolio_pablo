@@ -197,6 +197,9 @@
   width: 100%;
   aspect-ratio: 16 / 9;
   overflow: hidden;
+  background: none;
+  padding: 0;
+  border: none;
 }
 
 .project-card-cover {
@@ -213,7 +216,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, rgba(79, 209, 224, 0.1), rgba(79, 209, 224, 0.05));
+  background: linear-gradient(135deg, rgba(79, 209, 224, 0.12), rgba(79, 209, 224, 0.06));
   color: var(--text);
   transition: transform 0.3s ease;
 

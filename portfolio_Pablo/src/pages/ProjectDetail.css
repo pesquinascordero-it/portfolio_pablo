@@ -99,8 +99,9 @@
   height: auto;
   aspect-ratio: 16 / 9;
   object-fit: cover;
+  display: block;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 8px;
   margin: 24px 0;
 }
 
