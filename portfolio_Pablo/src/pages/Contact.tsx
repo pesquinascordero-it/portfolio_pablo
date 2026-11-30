@@ -83,6 +83,8 @@ function Contact() {
   const [status, setStatus] = useState<Status>('idle')
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({})
   const [serverError, setServerError] = useState('')
+  const messageLength = values.message.length
+  const maxLength = 5000
 
   function handleChange(event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) {
     const { name, value } = event.target
@@ -166,13 +168,14 @@ function Contact() {
               <span className="window-dot window-dot--green"></span>
             </div>
             <span className="form-window-title">nuevo-mensaje.md</span>
+            <span className="form-window-label">Markdown</span>
           </div>
 
           <form className="contact-form" onSubmit={handleSubmit} noValidate>
             {/* Name and Email in same row */}
             <div className="form-row">
               <div className="form-field">
-                <label htmlFor="name">Nombre</label>
+                <label htmlFor="name"><code>nombre:</code></label>
                 <input
                   id="name"
                   name="name"
@@ -185,7 +188,7 @@ function Contact() {
               </div>
 
               <div className="form-field">
-                <label htmlFor="email">Email</label>
+                <label htmlFor="email"><code>email:</code></label>
                 <input
                   id="email"
                   name="email"
@@ -200,7 +203,7 @@ function Contact() {
 
             {/* Subject - full width */}
             <div className="form-field">
-              <label htmlFor="subject">Asunto</label>
+              <label htmlFor="subject"><code>asunto:</code></label>
               <input
                 id="subject"
                 name="subject"
@@ -212,17 +215,24 @@ function Contact() {
               {fieldErrors.subject && <p className="form-error">{fieldErrors.subject}</p>}
             </div>
 
-            {/* Message - full width */}
+            {/* Message - with line numbers */}
             <div className="form-field">
-              <label htmlFor="message">Mensaje</label>
-              <textarea
-                id="message"
-                name="message"
-                rows={6}
-                placeholder="Escribe tu mensaje…"
-                value={values.message}
-                onChange={handleChange}
-              />
+              <label htmlFor="message"><code>mensaje:</code></label>
+              <div className="textarea-wrapper">
+                <div className="textarea-line-numbers" aria-hidden="true">
+                  {Array.from({ length: 20 }, (_, i) => i + 1).map(num => (
+                    <div key={num} className="line-number">{num}</div>
+                  ))}
+                </div>
+                <textarea
+                  id="message"
+                  name="message"
+                  rows={6}
+                  placeholder="Escribe tu mensaje…"
+                  value={values.message}
+                  onChange={handleChange}
+                />
+              </div>
               {fieldErrors.message && <p className="form-error">{fieldErrors.message}</p>}
             </div>
 
@@ -232,15 +242,20 @@ function Contact() {
               <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" value={values.website} onChange={handleChange} />
             </div>
 
-            <div className="form-actions">
-              <button type="submit" className="btn btn-primary" disabled={isSending}>
-                {isSending ? 'Enviando...' : 'Enviar mensaje'}
-              </button>
-            </div>
-
+            {/* Status messages */}
             <div role="status" aria-live="polite" className="form-messages">
               {status === 'sent' && <p className="form-success">Mensaje enviado. Gracias, te contesto pronto.</p>}
               {status === 'error' && serverError && <p className="form-error">{serverError}</p>}
+            </div>
+
+            {/* Status bar */}
+            <div className="form-status-bar">
+              <div className="char-counter">
+                <span>{messageLength} / {maxLength}</span>
+              </div>
+              <button type="submit" className="btn btn-primary" disabled={isSending}>
+                {isSending ? 'Enviando...' : 'Enviar mensaje →'}
+              </button>
             </div>
           </form>
         </div>
