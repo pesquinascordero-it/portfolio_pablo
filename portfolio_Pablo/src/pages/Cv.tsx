@@ -116,9 +116,12 @@ function Cv() {
             <div key={job.period} className="cv-timeline-item">
               <div className="cv-timeline-dot" aria-hidden="true" />
               <div className="cv-job-body">
-                <div className="cv-job-header">
-                  <h4 className="cv-item-title">{job.role}</h4>
-                  <span className="cv-item-period">{job.company} · {job.type} · {job.period}</span>
+                <div className="cv-job-band">
+                  <div>
+                    <h4 className="cv-job-title">{job.role}</h4>
+                    <p className="cv-job-company">{job.company} · {job.type}</p>
+                  </div>
+                  <span className="cv-job-period-band">{job.period}</span>
                 </div>
                 <p className="cv-job-location">{job.location}</p>
                 <ul className="cv-bullets">

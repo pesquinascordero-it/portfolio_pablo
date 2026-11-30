@@ -17,10 +17,14 @@ function Hero() {
         </div>
       </div>
       <div className="hero-scroll-indicator">
-        <span>Desplázate</span>
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-          <polyline points="6 9 12 15 18 9" />
+        {/* Icono de ratón */}
+        <svg className="scroll-icon" width="20" height="32" viewBox="0 0 20 32" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+          {/* Contorno del ratón */}
+          <rect x="4" y="2" width="12" height="18" rx="6" ry="2" />
+          {/* Rueda animada */}
+          <circle className="scroll-wheel" cx="10" cy="8" r="1.5" fill="currentColor" />
         </svg>
+        <span>Desplázate</span>
       </div>
     </section>
   )

@@ -3,6 +3,26 @@
   background: var(--bg);
 }
 
+.specialties-title {
+  font: 800 clamp(1.8rem, 3vw, 2.4rem) var(--heading);
+  color: var(--text-h);
+  text-align: center;
+  margin: 0 0 60px 0;
+  position: relative;
+  padding-bottom: 24px;
+}
+
+.specialties-title::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--neon-cyan), transparent);
+}
+
 .specialties-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -46,7 +66,7 @@
   margin-top: 2px;
 }
 
-.specialty-title {
+.specialty-card-title {
   font: 700 1.1rem var(--heading);
   color: var(--text-h);
   margin: 0;
@@ -55,17 +75,12 @@
   flex: 1;
 }
 
-.specialty-skills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2px;
-  font: 13px var(--mono);
+.specialty-skills-label {
+  font: 500 13px var(--mono);
   color: var(--text);
   line-height: 1.6;
-}
-
-.specialty-skill {
-  display: inline;
+  margin: 0;
+  word-break: break-word;
 }
 
 @keyframes fadeInUp {

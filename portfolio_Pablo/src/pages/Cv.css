@@ -102,13 +102,12 @@
 }
 
 .cv-section-title {
-  font: 700 0.95rem / 1 var(--mono);
-  color: var(--neon-violet);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  font: 800 clamp(1.3rem, 2.5vw, 1.8rem) var(--heading);
+  color: var(--text-h);
   margin: 0;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--neon-violet);
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--neon-pink);
+  letter-spacing: -0.01em;
 }
 
 /* ── TIPOS DE TEXTO REUTILIZABLES ── */
@@ -200,12 +199,12 @@
 }
 
 .cv-chip {
-  font: 13px / 1 var(--mono);
-  color: var(--text-h);
+  font: 13px var(--mono);
+  color: var(--text);
   background: var(--surface-2);
   border: 1px solid var(--border);
-  border-radius: 999px;
-  padding: 5px 11px;
+  border-radius: 2px;
+  padding: 6px 10px;
 }
 
 .cv-chips--sm .cv-chip--sm {
@@ -250,19 +249,43 @@
   gap: 4px;
 }
 
-.cv-job-header {
+.cv-job-band {
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
-  gap: 16px;
-  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+  background: var(--accent-dark);
+  padding: 12px 16px;
+  margin-bottom: 12px;
+  margin-left: -16px;
+  margin-right: -16px;
+  padding-left: 16px;
+}
+
+.cv-job-title {
+  font: 700 1.05rem var(--heading);
+  color: var(--text-h);
+  margin: 0;
+}
+
+.cv-job-company {
+  font: 13px var(--mono);
+  color: var(--text);
+  margin: 4px 0 0;
+}
+
+.cv-job-period-band {
+  font: 12px var(--mono);
+  color: var(--text);
+  opacity: 0.7;
+  white-space: nowrap;
 }
 
 .cv-job-location {
-  font: italic 13px / 1.4 var(--sans);
+  font: italic 13px var(--sans);
   color: var(--text);
   opacity: 0.7;
-  margin: 2px 0 8px;
+  margin: 0 0 8px;
 }
 
 .cv-bullets {

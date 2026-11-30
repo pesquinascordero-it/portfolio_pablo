@@ -32,6 +32,7 @@ const specialtiesConfig: Specialty[] = [
 function Specialties() {
   return (
     <section className="specialties-section" id="especialidades">
+      <h2 className="specialties-title">Especialidades</h2>
       <div className="specialties-grid">
         {specialtiesConfig.map((specialty) => {
           const skillCategory = skills[specialty.skillsIndex]
@@ -46,16 +47,11 @@ function Specialties() {
             >
               <div className="specialty-header">
                 <span className="specialty-icon">{specialty.icon}</span>
-                <h3 className="specialty-title">{specialty.title}</h3>
+                <h3 className="specialty-card-title">{specialty.title}</h3>
               </div>
-              <div className="specialty-skills">
-                {skillsList.map((skill, idx) => (
-                  <span key={skill} className="specialty-skill">
-                    {skill}
-                    {idx < skillsList.length - 1 && ', '}
-                  </span>
-                ))}
-              </div>
+              <h3 className="specialty-skills-label">
+                {skillsList.join(', ')}
+              </h3>
             </div>
           )
         })}

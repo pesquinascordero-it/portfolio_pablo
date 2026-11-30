@@ -72,10 +72,23 @@ function Contact() {
 
   return (
     <section className="contact-page">
-      <h2>Contacto</h2>
-      <p>¿Hablamos? Escríbeme o encuéntrame en las redes.</p>
+      <div className="contact-grid">
+        <div className="contact-info">
+          <h1>Hablemos</h1>
+          <p className="contact-intro">¿Hablamos? Escríbeme o encuéntrame en las redes.</p>
+          <ul className="contact-list">
+            {links.map((link) => (
+              <li key={link.label} className="contact-item">
+                <a href={link.href} target={link.href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer">
+                  {link.value}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
 
-      <form className="contact-form card" onSubmit={handleSubmit} noValidate>
+        <div className="contact-form-wrapper">
+          <form className="contact-form" onSubmit={handleSubmit} noValidate>
         <div className="form-field">
           <label htmlFor="name">Nombre</label>
           <input id="name" name="name" type="text" value={values.name} onChange={handleChange} />
@@ -110,21 +123,13 @@ function Contact() {
           {isSending ? 'Enviando...' : 'Enviar mensaje'}
         </button>
 
-        <div role="status" aria-live="polite">
-          {status === 'sent' && <p className="form-success">Mensaje enviado. Gracias, te contesto pronto.</p>}
-          {status === 'error' && serverError && <p className="form-error">{serverError}</p>}
+            <div role="status" aria-live="polite">
+              {status === 'sent' && <p className="form-success">Mensaje enviado. Gracias, te contesto pronto.</p>}
+              {status === 'error' && serverError && <p className="form-error">{serverError}</p>}
+            </div>
+          </form>
         </div>
-      </form>
-
-      <ul className="contact-list">
-        {links.map((link) => (
-          <li key={link.label} className="contact-item">
-            <a href={link.href} target={link.href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer">
-              {link.value}
-            </a>
-          </li>
-        ))}
-      </ul>
+      </div>
     </section>
   )
 }

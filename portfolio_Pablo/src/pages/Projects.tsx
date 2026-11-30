@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { Fragment, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { projects } from '../data/projects'
 import './Projects.css'
@@ -103,25 +103,31 @@ function Projects() {
         />
       </div>
 
-      {/* Chips de filtro */}
-      <div className="projects-filter-chips">
+      {/* Filtro de texto con contador */}
+      <div className="projects-filter-text">
+        <span className="filter-label">Filtrar por</span>
         <button
-          className={`filter-chip ${!selectedTool ? 'active' : ''}`}
+          className={`filter-link ${!selectedTool ? 'active' : ''}`}
           onClick={() => handleToolFilter('all')}
           aria-pressed={!selectedTool}
         >
-          Todos
+          Todos<sup>{projects.length}</sup>
         </button>
-        {availableTools.map((tool) => (
-          <button
-            key={tool}
-            className={`filter-chip ${selectedTool === tool ? 'active' : ''}`}
-            onClick={() => handleToolFilter(tool)}
-            aria-pressed={selectedTool === tool}
-          >
-            {tool}
-          </button>
-        ))}
+        {availableTools.map((tool) => {
+          const count = projects.filter((p) => p.tools.includes(tool)).length
+          return (
+            <Fragment key={tool}>
+              <span className="filter-sep">/</span>
+              <button
+                className={`filter-link ${selectedTool === tool ? 'active' : ''}`}
+                onClick={() => handleToolFilter(tool)}
+                aria-pressed={selectedTool === tool}
+              >
+                {tool}<sup>{count}</sup>
+              </button>
+            </Fragment>
+          )
+        })}
       </div>
 
       {/* Contador */}

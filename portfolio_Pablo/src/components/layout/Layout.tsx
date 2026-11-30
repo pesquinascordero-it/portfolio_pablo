@@ -1,7 +1,6 @@
 import { Outlet, useLocation } from 'react-router'
 import Header from './Header'
 import Footer from './Footer'
-import { CustomCursor } from './CustomCursor'
 import { ScrollToTop } from './ScrollToTop'
 
 function Layout() {
@@ -11,7 +10,6 @@ function Layout() {
 
   return (
     <>
-      <CustomCursor />
       <Header />
       <main className={mainClass}>
         <Outlet />

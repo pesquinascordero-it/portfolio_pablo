@@ -7,12 +7,12 @@
 }
 
 .notfound-code {
-  font-family: var(--heading);
-  font-size: clamp(4rem, 14vw, 7rem);
+  font: 800 clamp(4rem, 14vw, 7rem) var(--heading);
   line-height: 1;
-  color: var(--neon-pink);
-  text-shadow: var(--glow-pink);
+  color: var(--neon-cyan);
+  text-shadow: var(--glow-cyan);
   margin: 0;
+  letter-spacing: -0.02em;
 }
 
 .notfound-text {
