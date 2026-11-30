@@ -16,7 +16,7 @@
 .specialties-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 1px;
+  gap: 0;
   max-width: 1200px;
   margin: 0 auto;
   position: relative;
@@ -27,7 +27,8 @@
 .specialty-card {
   --line-color: #8b3dff;
   padding: 40px;
-  border: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
   background: var(--surface);
   display: flex;
   flex-direction: column;
@@ -43,8 +44,17 @@
   &:hover {
     background: rgba(var(--line-color), 0.05);
     transform: translateY(-2px);
-    border-color: var(--line-color);
+    border-right-color: var(--line-color);
+    border-bottom-color: var(--line-color);
   }
+}
+
+.specialty-card:nth-child(3n+1) {
+  border-left: 1px solid var(--border);
+}
+
+.specialty-card:nth-child(-n+3) {
+  border-top: 1px solid var(--border);
 }
 
 .specialty-header {
