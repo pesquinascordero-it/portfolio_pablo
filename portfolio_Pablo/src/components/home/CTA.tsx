@@ -41,6 +41,7 @@ function CTA() {
     <section className="cta-section" data-reveal>
       <div className="cta-container">
         <div className="cta-content">
+          <div className="section-label">// disponible</div>
           <h2 className="cta-title">Disponible para nuevas oportunidades</h2>
           <p className="cta-text">¿Tienes una oferta o un proyecto en el que pueda ayudar? Hablemos.</p>
         </div>

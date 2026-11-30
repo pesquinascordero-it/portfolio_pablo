@@ -77,7 +77,7 @@
 
 .hero-cursor {
   display: inline-block;
-  color: var(--neon-pink);
+  color: #ff7a59;
   animation: blink-cursor 1s infinite;
   margin-left: 4px;
 }

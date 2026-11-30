@@ -85,6 +85,7 @@ function Projects() {
 
   return (
     <main className="projects-page">
+      <div className="section-label">// proyectos</div>
       <h1>Proyectos</h1>
       <p className="projects-subtitle">Una selección de mis trabajos más recientes</p>
 

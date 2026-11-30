@@ -38,6 +38,7 @@ const specialtiesConfig: Specialty[] = [
 function Specialties() {
   return (
     <section className="specialties-section" id="especialidades">
+      <div className="section-label">// especialidades</div>
       <h2 className="specialties-title">Especialidades</h2>
       <div className="specialties-grid">
         {specialtiesConfig.map((specialty) => (

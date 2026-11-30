@@ -32,7 +32,7 @@
 
 .brand-cursor {
   display: inline-block;
-  color: var(--neon-pink);
+  color: #ff7a59;
   animation: blink 1s infinite;
   margin-left: 2px;
 }
