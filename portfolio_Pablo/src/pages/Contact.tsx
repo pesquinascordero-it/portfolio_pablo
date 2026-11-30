@@ -122,13 +122,13 @@ function Contact() {
 
   return (
     <section className="contact-page">
-      <header className="contact-header">
-        <h1>Contacto</h1>
-        <p className="contact-intro">¿Tienes una oferta o un proyecto en el que pueda ayudar? Escríbeme por el formulario o por cualquiera de estos canales.</p>
-      </header>
+      <div className="contact-container">
+        <header className="contact-header">
+          <h1>Contacto</h1>
+          <p className="contact-intro">¿Tienes una oferta o un proyecto en el que pueda ayudar? Escríbeme por el formulario o por cualquiera de estos canales.</p>
+        </header>
 
-      <div className="contact-layout">
-        {/* Left column: Contact cards */}
+        {/* Contact cards in a row */}
         <div className="contact-cards">
           {contacts.map((contact) => {
             const Icon = contact.icon
@@ -152,7 +152,7 @@ function Contact() {
           })}
         </div>
 
-        {/* Right column: Form */}
+        {/* Form */}
         <div className="contact-form-wrapper">
           <div className="form-window-header">
             <div className="form-window-dots">
@@ -164,32 +164,36 @@ function Contact() {
           </div>
 
           <form className="contact-form" onSubmit={handleSubmit} noValidate>
-            <div className="form-field">
-              <label htmlFor="name">Nombre</label>
-              <input
-                id="name"
-                name="name"
-                type="text"
-                placeholder="Tu nombre"
-                value={values.name}
-                onChange={handleChange}
-              />
-              {fieldErrors.name && <p className="form-error">{fieldErrors.name}</p>}
+            {/* Name and Email in same row */}
+            <div className="form-row">
+              <div className="form-field">
+                <label htmlFor="name">Nombre</label>
+                <input
+                  id="name"
+                  name="name"
+                  type="text"
+                  placeholder="Tu nombre"
+                  value={values.name}
+                  onChange={handleChange}
+                />
+                {fieldErrors.name && <p className="form-error">{fieldErrors.name}</p>}
+              </div>
+
+              <div className="form-field">
+                <label htmlFor="email">Email</label>
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  placeholder="tu@email.com"
+                  value={values.email}
+                  onChange={handleChange}
+                />
+                {fieldErrors.email && <p className="form-error">{fieldErrors.email}</p>}
+              </div>
             </div>
 
-            <div className="form-field">
-              <label htmlFor="email">Email</label>
-              <input
-                id="email"
-                name="email"
-                type="email"
-                placeholder="tu@email.com"
-                value={values.email}
-                onChange={handleChange}
-              />
-              {fieldErrors.email && <p className="form-error">{fieldErrors.email}</p>}
-            </div>
-
+            {/* Subject - full width */}
             <div className="form-field">
               <label htmlFor="subject">Asunto</label>
               <input
@@ -203,6 +207,7 @@ function Contact() {
               {fieldErrors.subject && <p className="form-error">{fieldErrors.subject}</p>}
             </div>
 
+            {/* Message - full width */}
             <div className="form-field">
               <label htmlFor="message">Mensaje</label>
               <textarea
@@ -222,9 +227,11 @@ function Contact() {
               <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" value={values.website} onChange={handleChange} />
             </div>
 
-            <button type="submit" className="btn btn-primary" disabled={isSending}>
-              {isSending ? 'Enviando...' : 'Enviar mensaje'}
-            </button>
+            <div className="form-actions">
+              <button type="submit" className="btn btn-primary" disabled={isSending}>
+                {isSending ? 'Enviando...' : 'Enviar mensaje'}
+              </button>
+            </div>
 
             <div role="status" aria-live="polite" className="form-messages">
               {status === 'sent' && <p className="form-success">Mensaje enviado. Gracias, te contesto pronto.</p>}

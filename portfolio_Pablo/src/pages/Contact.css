@@ -1,10 +1,16 @@
 .contact-page {
   display: flex;
-  flex-direction: column;
-  gap: 48px;
-  max-width: 1200px;
-  margin: 0 auto;
+  justify-content: center;
   padding: 60px 20px;
+}
+
+/* ── CONTENEDOR CENTRAL ── */
+.contact-container {
+  width: 100%;
+  max-width: 960px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
 }
 
 /* ── CABECERA ── */
@@ -37,34 +43,28 @@
   color: var(--text);
   margin: 0;
   line-height: 1.6;
-  max-width: 600px;
+  max-width: 100%;
 }
 
-/* ── LAYOUT DOS COLUMNAS ── */
-.contact-layout {
-  display: grid;
-  grid-template-columns: 40% 60%;
-  gap: 48px;
-  align-items: start;
-}
-
-/* ── TARJETAS DE CONTACTO (IZQUIERDA) ── */
+/* ── TARJETAS DE CONTACTO EN FILA ── */
 .contact-cards {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
   gap: 16px;
 }
 
 .contact-card {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 20px;
-  padding: 20px;
+  gap: 12px;
+  padding: 20px 16px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 4px;
   text-decoration: none;
   color: inherit;
+  text-align: center;
   transition: all 0.3s ease;
 
   &:hover {
@@ -99,6 +99,7 @@
   flex-direction: column;
   gap: 4px;
   flex: 1;
+  width: 100%;
 }
 
 .contact-card-label {
@@ -110,11 +111,13 @@
 }
 
 .contact-card-value {
-  font: 400 15px var(--mono);
+  font: 400 13px var(--mono);
   color: var(--text-h);
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
-/* ── FORMULARIO TIPO VENTANA (DERECHA) ── */
+/* ── FORMULARIO TIPO VENTANA ── */
 .contact-form-wrapper {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -139,8 +142,8 @@
 }
 
 .window-dot {
-  width: 12px;
-  height: 12px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
   opacity: 0.4;
 
@@ -169,6 +172,13 @@
   flex-direction: column;
   gap: 16px;
   padding: 24px;
+}
+
+/* Fila de dos campos */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
 }
 
 .form-field {
@@ -222,11 +232,16 @@
   overflow: hidden;
 }
 
+/* Acciones del formulario */
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
 .contact-form .btn {
-  width: 100%;
   padding: 12px 20px;
   font-size: 14px;
-  margin-top: 8px;
+  width: auto;
 }
 
 .form-messages {
@@ -259,25 +274,60 @@
 }
 
 /* ── RESPONSIVE ── */
+
+/* Tablet: 1024px */
 @media (max-width: 1024px) {
-  .contact-layout {
-    gap: 32px;
+  .contact-cards {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
+/* Tablet: 768px */
 @media (max-width: 768px) {
   .contact-page {
-    gap: 40px;
     padding: 40px 20px;
   }
 
-  .contact-layout {
+  .contact-container {
+    gap: 24px;
+  }
+
+  .contact-cards {
     grid-template-columns: 1fr;
-    gap: 32px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 16px;
   }
 
   .contact-header h1 {
     font-size: clamp(1.6rem, 2.5vw, 2rem);
+  }
+
+  .contact-card {
+    flex-direction: row;
+    text-align: left;
+    gap: 16px;
+  }
+
+  .contact-card-icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+  }
+
+  .contact-card-content {
+    flex: 1;
+    text-align: left;
+  }
+
+  .form-actions {
+    justify-content: stretch;
+  }
+
+  .contact-form .btn {
+    width: 100%;
   }
 
   .form-window-title {
