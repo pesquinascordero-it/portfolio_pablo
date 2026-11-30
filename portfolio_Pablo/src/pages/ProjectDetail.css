@@ -113,6 +113,11 @@
   align-items: start;
 }
 
+.project-detail-body > .project-detail-cover {
+  grid-column: 1 / -1;
+  margin: 0 0 24px 0;
+}
+
 .project-detail-loading {
   font: 14px/1.6 var(--sans);
   color: var(--text);

@@ -78,11 +78,11 @@ function ProjectDetail() {
         )}
       </header>
 
-      {project.cover && (
-        <img src={project.cover} alt={`Portada del proyecto ${project.title}`} className="project-detail-cover" />
-      )}
-
       <div className="project-detail-body">
+        {project.cover && (
+          <img src={project.cover} alt={`Portada del proyecto ${project.title}`} className="project-detail-cover" />
+        )}
+
         <Suspense fallback={<div className="project-detail-loading">Cargando contenido...</div>}>
           <ProjectContent
             markdown={markdown}
