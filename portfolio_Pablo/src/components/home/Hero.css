@@ -1,6 +1,6 @@
 .home-hero {
   position: relative;
-  min-height: calc(100svh - 65px);
+  min-height: calc(100svh - var(--header-h));
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -24,13 +24,13 @@
   height: 200%;
   font: 11px var(--mono);
   color: var(--text);
-  opacity: 0.1;
+  opacity: 0.2;
   pointer-events: none;
   line-height: 1.4;
   white-space: pre-wrap;
   word-break: break-all;
   animation: scroll-up 40s linear infinite;
-  filter: blur(1px);
+  filter: blur(0.5px);
   background: linear-gradient(180deg, transparent 0%, var(--bg) 50%, transparent 100%);
   mask-image: radial-gradient(circle at 50% 50%, transparent 30%, rgba(0, 0, 0, 0.3) 70%, rgba(0, 0, 0, 0) 100%);
 }
@@ -176,7 +176,7 @@
 
 @media (max-width: 768px) {
   .home-hero {
-    min-height: calc(100svh - 60px);
+    min-height: calc(100svh - var(--header-h));
   }
 
   .hero-scroll-indicator {

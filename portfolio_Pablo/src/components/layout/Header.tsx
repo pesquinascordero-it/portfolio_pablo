@@ -3,10 +3,10 @@ import './Layout.css'
 
 function Header() {
   const navItems = [
-    { path: '/', label: '// home', num: '01' },
-    { path: '/cv', label: '// cv', num: '02' },
-    { path: '/proyectos', label: '// proyectos', num: '03' },
-    { path: '/contacto', label: '// contacto', num: '04' },
+    { path: '/', label: '// home' },
+    { path: '/cv', label: '// cv' },
+    { path: '/proyectos', label: '// proyectos' },
+    { path: '/contacto', label: '// contacto' },
   ]
 
   return (
@@ -23,7 +23,6 @@ function Header() {
               end={item.path === '/'}
               className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}
             >
-              <span className="nav-num">{item.num}</span>
               <span className="nav-label">{item.label}</span>
             </NavLink>
           ))}

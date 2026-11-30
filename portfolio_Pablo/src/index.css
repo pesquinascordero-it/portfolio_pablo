@@ -17,6 +17,9 @@
   --text: #c8cdd8;
   --text-h: #ffffff;
 
+  /* Layout heights */
+  --header-h: 65px;
+
   /* Paleta rediseño: turquesa + morado */
   --neon-cyan: #4fd1e0;        /* turquesa: menú activo, logo, filtros, TOC */
   --neon-pink: #8b3dff;        /* morado: botones primary, barras */
