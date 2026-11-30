@@ -69,14 +69,10 @@
 
 .title-line-1 {
   font: 700 1.6rem var(--heading);
-  color: var(--text-h);
+  color: var(--line-color);
   position: relative;
   display: inline-block;
   width: fit-content;
-  background: linear-gradient(transparent 60%, var(--line-color) 60%);
-  background-size: 100% 100%;
-  background-repeat: no-repeat;
-  padding: 0 4px;
 }
 
 .title-line-2 {
