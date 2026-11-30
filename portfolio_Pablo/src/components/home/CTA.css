@@ -9,19 +9,18 @@
   }
 }
 
-.cta-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 64px;
-  max-width: 1200px;
+.cta-container {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  max-width: 900px;
   margin: 0 auto;
-  align-items: center;
 }
 
 .cta-content {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 16px;
 }
 
 .cta-title {
@@ -39,38 +38,47 @@
   line-height: 1.6;
 }
 
-.cta-email {
-  font: 700 1.3rem var(--mono);
-  color: var(--text-h);
-  text-decoration: none;
-  border-bottom: 3px solid var(--neon-pink);
-  padding-bottom: 4px;
-  display: inline-block;
-  transition: color 0.2s, border-color 0.2s;
-  width: fit-content;
-
-  &:hover {
-    color: var(--neon-pink);
-    border-color: var(--neon-pink);
-  }
+.cta-buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
 }
 
-.cta-links {
+.cta-button {
   display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.cta-link {
-  font: 500 14px var(--mono);
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  background: transparent;
   color: var(--text);
+  font: 12px var(--mono);
   text-decoration: none;
-  transition: color 0.2s;
-  display: inline-block;
-  width: fit-content;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  svg {
+    width: 20px;
+    height: 20px;
+    color: var(--text);
+    transition: color 0.3s ease;
+  }
 
   &:hover {
+    border-color: var(--neon-cyan);
     color: var(--neon-cyan);
+    transform: translateY(-2px);
+
+    svg {
+      color: var(--neon-cyan);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--neon-cyan);
+    outline-offset: 2px;
   }
 }
 
@@ -94,6 +102,16 @@
   .cta-section.is-visible {
     animation: none;
   }
+
+  .cta-button:hover {
+    transform: none;
+  }
+}
+
+@media (max-width: 1024px) {
+  .cta-buttons {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 @media (max-width: 768px) {
@@ -101,18 +119,17 @@
     padding: 60px 20px;
   }
 
-  .cta-grid {
-    grid-template-columns: 1fr;
-    gap: 40px;
-  }
-
   .cta-title {
     font-size: clamp(1.5rem, 2.5vw, 2rem);
   }
 
-  .cta-links {
-    flex-direction: row;
-    flex-wrap: wrap;
-    gap: 20px;
+  .cta-buttons {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .cta-button {
+    padding: 12px 14px;
+    font-size: 11px;
   }
 }

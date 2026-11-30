@@ -12,7 +12,7 @@
 .tech-stack-track {
   display: flex;
   gap: 24px;
-  animation: marquee 30s linear infinite;
+  animation: marquee 40s linear infinite;
   white-space: nowrap;
 
   &:hover {
@@ -40,7 +40,7 @@
     transform: translateX(0);
   }
   100% {
-    transform: translateX(-50%);
+    transform: translateX(calc(-50% - 12px));
   }
 }
 

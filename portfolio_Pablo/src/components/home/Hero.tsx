@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { profile } from '../../data/cv'
 import './Hero.css'
@@ -10,70 +10,126 @@ const SUBTITLES = [
   'Automatización de pruebas',
 ]
 
-const CHAR_DELAY = 50 // ms between characters
-const WORD_DURATION = 2500 // ms to show each word
-const DELETE_DELAY = 30 // ms between deletes
+const CHAR_DELAY = 50
+const WORD_DURATION = 1500
+const DELETE_DELAY = 30
+const prefersReducedMotion = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 function Hero() {
   const [displayedName, setDisplayedName] = useState('')
   const [displayedSubtitle, setDisplayedSubtitle] = useState('')
-  const [subtitleIndex, setSubtitleIndex] = useState(0)
-  const [isDeleting, setIsDeleting] = useState(false)
 
-  // Animate name letter by letter on mount
+  const stateRef = useRef({
+    nameIndex: 0,
+    subtitleIndex: 0,
+    charIndex: 0,
+    isDeleting: false,
+  })
+
+  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+
+  // Animate name on mount only
   useEffect(() => {
     const name = profile.name.toUpperCase()
-    let charIndex = 0
-    const interval = setInterval(() => {
-      setDisplayedName(name.slice(0, charIndex))
-      charIndex++
-      if (charIndex > name.length) {
-        clearInterval(interval)
+    let charIdx = 0
+
+    const animateName = () => {
+      if (charIdx <= name.length) {
+        setDisplayedName(name.slice(0, charIdx))
+        charIdx++
+        timeoutRef.current = setTimeout(animateName, CHAR_DELAY)
       }
-    }, CHAR_DELAY)
-    return () => clearInterval(interval)
+    }
+
+    animateName()
+
+    return () => {
+      if (timeoutRef.current) clearTimeout(timeoutRef.current)
+    }
   }, [])
 
-  // Animate subtitle with typewriter effect
+  // Animate subtitle with chain of setTimeout
   useEffect(() => {
-    const currentSubtitle = SUBTITLES[subtitleIndex]
-    let charIndex = 0
-
-    if (!isDeleting) {
-      // Typing
-      const interval = setInterval(() => {
-        setDisplayedSubtitle(currentSubtitle.slice(0, charIndex))
-        charIndex++
-        if (charIndex > currentSubtitle.length) {
-          clearInterval(interval)
-          // After typing, wait and then start deleting
-          setTimeout(() => setIsDeleting(true), WORD_DURATION)
-        }
-      }, CHAR_DELAY)
-      return () => clearInterval(interval)
-    } else {
-      // Deleting
-      charIndex = displayedSubtitle.length
-      const interval = setInterval(() => {
-        charIndex--
-        setDisplayedSubtitle(currentSubtitle.slice(0, charIndex))
-        if (charIndex < 0) {
-          clearInterval(interval)
-          setIsDeleting(false)
-          setSubtitleIndex((prev) => (prev + 1) % SUBTITLES.length)
-        }
-      }, DELETE_DELAY)
-      return () => clearInterval(interval)
+    if (prefersReducedMotion) {
+      setDisplayedSubtitle(SUBTITLES[0])
+      return
     }
-  }, [subtitleIndex, isDeleting, displayedSubtitle])
+
+    const scheduleNext = () => {
+      const state = stateRef.current
+      const currentSubtitle = SUBTITLES[state.subtitleIndex]
+
+      if (!state.isDeleting) {
+        // Typing phase
+        if (state.charIndex <= currentSubtitle.length) {
+          setDisplayedSubtitle(currentSubtitle.slice(0, state.charIndex))
+          state.charIndex++
+          timeoutRef.current = setTimeout(scheduleNext, CHAR_DELAY)
+        } else {
+          // Finished typing, wait then delete
+          state.isDeleting = true
+          timeoutRef.current = setTimeout(scheduleNext, WORD_DURATION)
+        }
+      } else {
+        // Deleting phase
+        if (state.charIndex > 0) {
+          state.charIndex--
+          setDisplayedSubtitle(currentSubtitle.slice(0, state.charIndex))
+          timeoutRef.current = setTimeout(scheduleNext, DELETE_DELAY)
+        } else {
+          // Finished deleting, move to next subtitle
+          state.isDeleting = false
+          state.charIndex = 0
+          state.subtitleIndex = (state.subtitleIndex + 1) % SUBTITLES.length
+          timeoutRef.current = setTimeout(scheduleNext, 300)
+        }
+      }
+    }
+
+    scheduleNext()
+
+    return () => {
+      if (timeoutRef.current) clearTimeout(timeoutRef.current)
+    }
+  }, [])
+
+  const codeBackground = `
+@Service
+public class CompraService {
+  private final AforoEstadio aforo;
+  private final CarritoCompra carrito;
+  public RespuestaCompra comprar() {
+    boolean vendida = aforo.venderButaca();
+    if (!vendida) return null;
+  }
+}
+
+app.get('/aforo', (req, res) => {
+  const libres = biblioteca.getAforo();
+  res.json({ libre: libres });
+});
+
+class GestorPruebas:
+    def ejecutar_test(self, caso):
+        resultado = self.motor.ejecuta(caso)
+        return resultado.exito
+
+@Component
+public class AforoEstadio {
+  private static volatile int butacas = 5;
+  public synchronized boolean venderButaca() {
+    if (butacas > 0) {
+      butacas--;
+      return true;
+    }
+    return false;
+  }
+}`
 
   return (
     <section className="home-hero">
       <div className="hero-background" aria-hidden="true">
-        <div className="hero-bg-sphere" />
-        <div className="hero-bg-shape hero-bg-shape-1" />
-        <div className="hero-bg-shape hero-bg-shape-2" />
-        <div className="hero-bg-shape hero-bg-shape-3" />
+        <div className="hero-bg-sphere">{codeBackground}</div>
       </div>
 
       <div className="hero-content">
