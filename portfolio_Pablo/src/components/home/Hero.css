@@ -20,31 +20,114 @@
 
 .hero-bg-sphere {
   position: absolute;
-  width: 100%;
-  height: 200%;
+  inset: 0;
+  display: flex;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.hero-bg-column {
+  flex: 1;
+  min-width: 16.666%;
   font: 11px var(--mono);
   color: var(--text);
-  opacity: 0.2;
-  pointer-events: none;
+  opacity: 0.25;
   line-height: 1.4;
   white-space: pre-wrap;
   word-break: break-all;
-  animation: scroll-up 40s linear infinite;
-  filter: blur(0.5px);
+  filter: blur(0.35px);
   background: linear-gradient(180deg, transparent 0%, var(--bg) 50%, transparent 100%);
-  mask-image: radial-gradient(circle at 50% 50%, transparent 30%, rgba(0, 0, 0, 0.3) 70%, rgba(0, 0, 0, 0) 100%);
+  mask-image: radial-gradient(circle at 50% 50%, transparent 20%, rgba(0, 0, 0, 0.5) 60%, rgba(0, 0, 0, 0) 100%);
+  animation-duration: 40s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.hero-bg-column-0 {
+  animation-name: scroll-up-0;
+}
+
+.hero-bg-column-1 {
+  animation-name: scroll-up-1;
+  animation-delay: -2s;
+}
+
+.hero-bg-column-2 {
+  animation-name: scroll-up-2;
+  animation-delay: -4s;
+}
+
+.hero-bg-column-3 {
+  animation-name: scroll-up-3;
+  animation-delay: -6s;
+}
+
+.hero-bg-column-4 {
+  animation-name: scroll-up-4;
+  animation-delay: -8s;
+}
+
+.hero-bg-column-5 {
+  animation-name: scroll-up-5;
+  animation-delay: -10s;
 }
 
 .hero-bg-shape {
   display: none;
 }
 
-@keyframes scroll-up {
+@keyframes scroll-up-0 {
   0% {
     transform: translateY(0);
   }
   100% {
-    transform: translateY(-50%);
+    transform: translateY(-100%);
+  }
+}
+
+@keyframes scroll-up-1 {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-100%);
+  }
+}
+
+@keyframes scroll-up-2 {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-100%);
+  }
+}
+
+@keyframes scroll-up-3 {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-100%);
+  }
+}
+
+@keyframes scroll-up-4 {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-100%);
+  }
+}
+
+@keyframes scroll-up-5 {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-100%);
   }
 }
 
@@ -109,10 +192,7 @@
 }
 
 .hero-scroll-indicator {
-  position: absolute;
-  bottom: 32px;
-  left: 50%;
-  transform: translateX(-50%);
+  margin-top: 56px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -121,7 +201,6 @@
   font: 12px var(--mono);
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  z-index: 1;
 }
 
 .scroll-icon {
@@ -155,7 +234,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-bg-sphere {
+  .hero-bg-column {
     animation: none;
   }
 
@@ -180,29 +259,12 @@
   }
 
   .hero-scroll-indicator {
-    bottom: 20px;
+    margin-top: 40px;
     font-size: 11px;
   }
 
-  .hero-bg-sphere {
-    width: 300px;
-    height: 300px;
-    top: -100px;
-    right: -50px;
-  }
-
-  .hero-bg-shape-1 {
-    width: 150px;
-    height: 150px;
-  }
-
-  .hero-bg-shape-2 {
-    width: 150px;
-    height: 200px;
-  }
-
-  .hero-bg-shape-3 {
-    width: 120px;
-    height: 120px;
+  .hero-bg-column {
+    font-size: 10px;
+    opacity: 0.2;
   }
 }

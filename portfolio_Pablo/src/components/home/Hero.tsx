@@ -5,9 +5,7 @@ import './Hero.css'
 
 const SUBTITLES = [
   'Desarrollador Backend Junior',
-  'Java · Spring Boot',
-  'Node.js · APIs REST',
-  'Automatización de pruebas',
+  'Ingeniero en Sistemas de Información',
 ]
 
 const CHAR_DELAY = 50
@@ -129,7 +127,13 @@ public class AforoEstadio {
   return (
     <section className="home-hero">
       <div className="hero-background" aria-hidden="true">
-        <div className="hero-bg-sphere">{codeBackground}</div>
+        <div className="hero-bg-sphere">
+          {[0, 1, 2, 3, 4, 5].map((i) => (
+            <div key={i} className={`hero-bg-column hero-bg-column-${i}`}>
+              {codeBackground}
+            </div>
+          ))}
+        </div>
       </div>
 
       <div className="hero-content">
@@ -142,14 +146,14 @@ public class AforoEstadio {
           <Link to="/proyectos" className="btn btn-primary">Ver proyectos</Link>
           <Link to="/contacto" className="btn">Contactar</Link>
         </div>
-      </div>
 
-      <div className="hero-scroll-indicator">
-        <svg className="scroll-icon" width="20" height="32" viewBox="0 0 20 32" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-          <rect x="4" y="2" width="12" height="18" rx="6" ry="2" />
-          <circle className="scroll-wheel" cx="10" cy="8" r="1.5" fill="currentColor" />
-        </svg>
-        <span>Desplázate</span>
+        <div className="hero-scroll-indicator">
+          <svg className="scroll-icon" width="20" height="32" viewBox="0 0 20 32" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+            <rect x="4" y="2" width="12" height="18" rx="6" ry="2" />
+            <circle className="scroll-wheel" cx="10" cy="8" r="1.5" fill="currentColor" />
+          </svg>
+          <span>Desplázate</span>
+        </div>
       </div>
     </section>
   )
