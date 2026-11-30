@@ -1,43 +1,58 @@
 .specialties-section {
+  position: relative;
   padding: 80px 20px;
   background: var(--bg);
 }
 
+.specialties-code-bg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 90%;
+  max-width: 800px;
+  opacity: 0.08;
+  pointer-events: none;
+  z-index: 0;
+
+  pre {
+    margin: 0;
+    font: 11px var(--mono);
+    color: var(--text);
+    overflow: hidden;
+    filter: blur(1px);
+  }
+}
+
 .specialties-title {
+  position: relative;
   font: 800 clamp(1.8rem, 3vw, 2.4rem) var(--heading);
   color: var(--text-h);
   text-align: center;
   margin: 0 0 60px 0;
-  position: relative;
-  padding-bottom: 24px;
-}
-
-.specialties-title::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 60px;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, var(--neon-cyan), transparent);
+  z-index: 1;
 }
 
 .specialties-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 0;
+  gap: 1px;
   max-width: 1200px;
   margin: 0 auto;
+  position: relative;
+  z-index: 1;
+  background: var(--border);
 }
 
 .specialty-card {
   --line-color: #8b3dff;
   padding: 32px;
   border: 1px solid var(--border);
-  border-left: 4px solid var(--line-color);
   background: var(--surface);
-  transition: background 0.3s, border-color 0.3s;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: all 0.3s ease;
   opacity: 0;
   animation: fadeInUp 0.6s ease-out forwards;
 
@@ -46,16 +61,16 @@
   }
 
   &:hover {
-    background: rgba(var(--line-color-rgb), 0.05);
+    background: rgba(var(--line-color), 0.05);
+    transform: translateY(-2px);
     border-color: var(--line-color);
   }
 }
 
 .specialty-header {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 12px;
-  margin-bottom: 20px;
 }
 
 .specialty-icon {
@@ -63,20 +78,47 @@
   color: var(--line-color);
   flex-shrink: 0;
   line-height: 1;
-  margin-top: 2px;
 }
 
 .specialty-card-title {
   font: 700 1.1rem var(--heading);
   color: var(--text-h);
   margin: 0;
-  padding-bottom: 8px;
-  border-bottom: 2px solid var(--line-color);
-  flex: 1;
+  position: relative;
+  display: inline-block;
+  padding-bottom: 4px;
 }
 
-.specialty-skills-label {
-  font: 500 13px var(--mono);
+.specialty-card-title::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 6px;
+  background: var(--line-color);
+  opacity: 0.2;
+  transform: translateY(4px);
+  z-index: -1;
+}
+
+.specialty-description-wrapper {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.specialty-description-wrapper::before {
+  content: '';
+  flex-shrink: 0;
+  width: 2px;
+  background: var(--line-color);
+  opacity: 0.4;
+  min-height: 100%;
+}
+
+.specialty-description {
+  font: 400 13px var(--mono);
   color: var(--text);
   line-height: 1.6;
   margin: 0;
@@ -103,6 +145,14 @@
   .specialty-card.is-visible {
     animation: none;
   }
+
+  .specialty-card:hover {
+    transform: none;
+  }
+
+  .specialties-code-bg {
+    opacity: 0;
+  }
 }
 
 @media (max-width: 1024px) {
@@ -122,5 +172,9 @@
 
   .specialty-card {
     padding: 24px;
+  }
+
+  .specialties-code-bg {
+    opacity: 0;
   }
 }
