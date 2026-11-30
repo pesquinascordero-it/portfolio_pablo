@@ -38,7 +38,7 @@
 .project-content .inline-code {
   font-family: var(--mono);
   font-size: 0.9em;
-  color: var(--neon-yellow);
+  color: #ff7a59;
   background: var(--surface-2);
   padding: 2px 6px;
   border-radius: 4px;
@@ -46,6 +46,21 @@
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
   overflow-wrap: anywhere;
+}
+
+/* Reset código inline dentro de pre */
+.project-content pre code,
+.project-content pre .inline-code {
+  font-family: var(--mono);
+  font-size: inherit;
+  color: inherit;
+  background: none;
+  padding: 0;
+  border-radius: 0;
+  border: none;
+  box-decoration-break: unset;
+  -webkit-box-decoration-break: unset;
+  overflow-wrap: normal;
 }
 
 /* Bloques de código */
@@ -84,44 +99,45 @@
 
 .project-content code {
   font-family: var(--mono);
-  color: var(--text);
+  color: #ff7a59;
 }
 
 /* Resaltado de sintaxis (highlight.js) */
 .hljs-string {
-  color: #a3be8c; /* Green */
+  color: #f5a524; /* Amber */
 }
 
 .hljs-number,
 .hljs-literal {
-  color: #f5a524; /* Amber */
+  color: #ff7a59; /* Coral */
 }
 
 .hljs-attr {
-  color: #81a1c1; /* Blue */
+  color: #4fd1e0; /* Turquesa */
 }
 
 .hljs-title,
 .hljs-function {
-  color: #88c0d0; /* Cyan */
+  color: #c8cdd8; /* Light gray / white */
 }
 
 .hljs-keyword {
-  color: #81a1c1; /* Blue */
+  color: #4fd1e0; /* Turquesa */
   font-weight: 500;
 }
 
 .hljs-comment {
-  color: #616e88; /* Gray - iterálica */
+  color: #c8cdd8; /* Light gray */
   font-style: italic;
+  opacity: 0.6;
 }
 
 .hljs-built_in {
-  color: #d08770; /* Orange */
+  color: #4fd1e0; /* Turquesa */
 }
 
 .hljs-variable {
-  color: #d8dee9; /* Light text */
+  color: #c8cdd8; /* Light text */
 }
 
 /* Listas */
@@ -156,7 +172,7 @@
 
 .project-content em {
   font-style: italic;
-  color: var(--neon-pink);
+  color: var(--neon-cyan);
 }
 
 /* Tablas */
