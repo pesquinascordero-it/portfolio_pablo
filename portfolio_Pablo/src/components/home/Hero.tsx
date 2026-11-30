@@ -1,21 +1,27 @@
 import { Link } from 'react-router'
-import { homeDefinition } from '../../data/home'
 import { profile } from '../../data/cv'
-import photo from '../../assets/pablo-cutout.webp'
+import './Hero.css'
 
 function Hero() {
-
   return (
     <section className="home-hero">
-      <img className="home-photo" src={photo} alt={profile.name} />
-
-      <h1>{profile.name}</h1>
-      <p className="home-hero-definition">{homeDefinition}</p>
-      <div className="home-actions">
-        <Link to="/cv" className="btn btn-primary">Ver CV</Link>
-        <Link to="/contacto" className="btn">Contacto</Link>
+      <div className="hero-content">
+        <h1 className="hero-name">{profile.name.toUpperCase()}</h1>
+        <p className="hero-role">
+          {profile.role}
+          <span className="hero-cursor" aria-hidden="true">▌</span>
+        </p>
+        <div className="hero-actions">
+          <Link to="/proyectos" className="btn btn-primary">Ver proyectos</Link>
+          <Link to="/contacto" className="btn">Contactar</Link>
+        </div>
       </div>
-      <p className="home-lead">{profile.summary}</p>
+      <div className="hero-scroll-indicator">
+        <span>Desplázate</span>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+          <polyline points="6 9 12 15 18 9" />
+        </svg>
+      </div>
     </section>
   )
 }

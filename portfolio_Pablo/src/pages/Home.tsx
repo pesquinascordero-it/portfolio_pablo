@@ -1,12 +1,12 @@
 import Hero from '../components/home/Hero'
+import Specialties from '../components/home/Specialties'
 import './Home.css'
 
-// Solo compone secciones. Los textos y datos viven en src/data/.
 function Home() {
-
   return (
     <div className="home">
       <Hero />
+      <Specialties />
     </div>
   )
 }

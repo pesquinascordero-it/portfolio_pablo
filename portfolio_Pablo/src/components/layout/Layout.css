@@ -1,14 +1,13 @@
-/* Estilos del layout: header, contenido y footer.
-   Usa los tokens definidos en src/index.css. */
+/* Estilos del layout: header, contenido y footer */
 
 .site-header {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(7, 6, 13, 0.8);
+  background: rgba(27, 26, 31, 0.9);
   backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--neon-cyan);
-  box-shadow: 0 1px 12px rgba(99, 102, 241, 0.3);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 1px 12px rgba(79, 209, 224, 0.1);
 }
 
 .site-bar {
@@ -18,85 +17,148 @@
   justify-content: center;
   gap: 8px 56px;
   padding: 16px 20px;
+  max-width: 1400px;
+  margin: 0 auto;
 }
 
 .site-brand {
-  font: 700 18px/1 var(--heading);
+  font: 700 18px/1 var(--mono);
   letter-spacing: 0.02em;
-  color: var(--text-h);
+  color: var(--neon-cyan);
   text-decoration: none;
+  display: flex;
+  align-items: center;
+}
+
+.brand-cursor {
+  display: inline-block;
+  color: var(--neon-pink);
+  animation: blink 1s infinite;
+  margin-left: 2px;
+}
+
+@keyframes blink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
 }
 
 .site-nav {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 4px;
+  gap: 8px;
   flex-wrap: wrap;
+}
 
-  a {
-    position: relative;
-    color: var(--text);
-    text-decoration: none;
-    font: 500 13px/1 var(--mono);
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    padding: 10px 14px;
-    transition: color 0.2s, text-shadow 0.2s;
+.nav-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  color: var(--text);
+  text-decoration: none;
+  font: 500 12px/1 var(--mono);
+  letter-spacing: 0.08em;
+  padding: 8px 12px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  transition: color 0.2s, border-color 0.2s;
 
-    &:hover {
-      color: var(--text-h);
-      text-shadow: var(--glow-cyan);
-    }
-
-    &:focus-visible {
-      outline: 2px solid var(--neon-yellow);
-      outline-offset: 2px;
-    }
-
-    /* Línea neón inferior en el enlace activo */
-    &::after {
-      content: '';
-      position: absolute;
-      left: 14px;
-      right: 14px;
-      bottom: 4px;
-      height: 2px;
-      background: var(--neon-pink);
-      box-shadow: var(--glow-pink);
-      transform: scaleX(0);
-      transition: transform 0.25s;
-    }
-
-    &.active {
-      color: var(--neon-cyan);
-      text-shadow: var(--glow-cyan);
-
-      &::after {
-        transform: scaleX(1);
-      }
-    }
+  &:hover {
+    color: var(--text-h);
   }
+
+  &:focus-visible {
+    outline: 2px solid var(--neon-cyan);
+    outline-offset: 2px;
+  }
+
+  &.active {
+    color: var(--neon-cyan);
+    border-color: var(--neon-cyan);
+  }
+}
+
+.nav-num {
+  font-size: 10px;
+  opacity: 0.7;
+}
+
+.nav-label {
+  font-size: 12px;
 }
 
 .site-main {
   flex-grow: 1;
-  width: min(1200px, 100%);
+  width: 100%;
   margin: 0 auto;
   padding: 32px 20px;
   box-sizing: border-box;
+  max-width: 1200px;
+
+  &.site-main--home {
+    padding: 0;
+    max-width: 100%;
+  }
 }
 
 .site-footer {
-  border-top: 1px solid var(--neon-pink);
-  padding: 16px 20px;
+  border-top: 1px solid var(--neon-cyan);
+  padding: 24px 20px;
   font: 13px/1.4 var(--mono);
   letter-spacing: 0.05em;
   color: var(--text);
   text-align: center;
-  box-shadow: 0 -1px 12px rgba(129, 140, 248, 0.2);
+  box-shadow: 0 -1px 12px rgba(79, 209, 224, 0.1);
 
   p {
     margin: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .site-bar {
+    gap: 8px 24px;
+  }
+
+  .nav-item {
+    padding: 6px 10px;
+  }
+
+  .site-main {
+    padding: 24px 16px;
+
+    &.site-main--home {
+      padding: 0;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .site-bar {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .site-nav {
+    gap: 4px;
+  }
+
+  .nav-item {
+    padding: 6px 8px;
+    font-size: 11px;
+  }
+
+  .nav-num {
+    font-size: 9px;
+  }
+
+  .nav-label {
+    font-size: 11px;
   }
 }
