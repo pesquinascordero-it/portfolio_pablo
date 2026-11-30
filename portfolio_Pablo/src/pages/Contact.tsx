@@ -2,11 +2,61 @@ import { useState, type ChangeEvent, type FormEvent } from 'react'
 import { profile } from '../data/cv'
 import './Contact.css'
 
-const links = [
-  { label: 'Email', value: profile.email, href: `mailto:${profile.email}` },
-  { label: 'Teléfono', value: profile.phone, href: `tel:${profile.phone.replace(/\s/g, '')}` },
-  { label: 'LinkedIn', value: 'LinkedIn', href: profile.linkedin },
-  { label: 'GitHub', value: 'GitHub', href: profile.github },
+// Contact cards with icons
+const ContactEmailIcon = () => (
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+    <rect x="2" y="4" width="20" height="16" rx="2" />
+    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+  </svg>
+)
+
+const ContactPhoneIcon = () => (
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+  </svg>
+)
+
+const LinkedInIcon = () => (
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.475-2.236-1.986-2.236-1.081 0-1.722.722-2.004 1.418-.103.249-.129.597-.129.946v5.441h-3.554s.05-8.814 0-9.726h3.554v1.375c.427-.659 1.191-1.597 2.897-1.597 2.117 0 3.705 1.384 3.705 4.362v5.586zM5.337 9.433c-1.144 0-1.915-.759-1.915-1.71 0-.955.771-1.71 1.958-1.71 1.187 0 1.914.759 1.938 1.71 0 .951-.751 1.71-1.981 1.71zm1.946 11.019H3.391V9.726h3.892v10.726zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z" />
+  </svg>
+)
+
+const GitHubIcon = () => (
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v 3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+  </svg>
+)
+
+const contacts = [
+  {
+    label: 'Email',
+    icon: ContactEmailIcon,
+    value: profile.email,
+    href: `mailto:${profile.email}`,
+    external: false
+  },
+  {
+    label: 'Teléfono',
+    icon: ContactPhoneIcon,
+    value: profile.phone,
+    href: `tel:${profile.phone.replace(/\s/g, '')}`,
+    external: false
+  },
+  {
+    label: 'LinkedIn',
+    icon: LinkedInIcon,
+    value: 'pablo-esquinas-cordero',
+    href: profile.linkedin,
+    external: true
+  },
+  {
+    label: 'GitHub',
+    icon: GitHubIcon,
+    value: 'pesquinascordero-it',
+    href: profile.github,
+    external: true
+  },
 ]
 
 type FormValues = {
@@ -72,58 +122,111 @@ function Contact() {
 
   return (
     <section className="contact-page">
-      <div className="contact-grid">
-        <div className="contact-info">
-          <h1>Hablemos</h1>
-          <p className="contact-intro">¿Hablamos? Escríbeme o encuéntrame en las redes.</p>
-          <ul className="contact-list">
-            {links.map((link) => (
-              <li key={link.label} className="contact-item">
-                <a href={link.href} target={link.href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer">
-                  {link.value}
-                </a>
-              </li>
-            ))}
-          </ul>
+      <header className="contact-header">
+        <h1>Contacto</h1>
+        <p className="contact-intro">¿Tienes una oferta o un proyecto en el que pueda ayudar? Escríbeme por el formulario o por cualquiera de estos canales.</p>
+      </header>
+
+      <div className="contact-layout">
+        {/* Left column: Contact cards */}
+        <div className="contact-cards">
+          {contacts.map((contact) => {
+            const Icon = contact.icon
+            return (
+              <a
+                key={contact.label}
+                href={contact.href}
+                className="contact-card"
+                target={contact.external ? '_blank' : undefined}
+                rel={contact.external ? 'noopener noreferrer' : undefined}
+              >
+                <div className="contact-card-icon">
+                  <Icon />
+                </div>
+                <div className="contact-card-content">
+                  <span className="contact-card-label">{contact.label.toUpperCase()}</span>
+                  <span className="contact-card-value">{contact.value}</span>
+                </div>
+              </a>
+            )
+          })}
         </div>
 
+        {/* Right column: Form */}
         <div className="contact-form-wrapper">
+          <div className="form-window-header">
+            <div className="form-window-dots">
+              <span className="window-dot window-dot--red"></span>
+              <span className="window-dot window-dot--amber"></span>
+              <span className="window-dot window-dot--green"></span>
+            </div>
+            <span className="form-window-title">nuevo-mensaje.md</span>
+          </div>
+
           <form className="contact-form" onSubmit={handleSubmit} noValidate>
-        <div className="form-field">
-          <label htmlFor="name">Nombre</label>
-          <input id="name" name="name" type="text" value={values.name} onChange={handleChange} />
-          {fieldErrors.name && <p className="form-error">{fieldErrors.name}</p>}
-        </div>
+            <div className="form-field">
+              <label htmlFor="name">Nombre</label>
+              <input
+                id="name"
+                name="name"
+                type="text"
+                placeholder="Tu nombre"
+                value={values.name}
+                onChange={handleChange}
+              />
+              {fieldErrors.name && <p className="form-error">{fieldErrors.name}</p>}
+            </div>
 
-        <div className="form-field">
-          <label htmlFor="email">Email</label>
-          <input id="email" name="email" type="email" value={values.email} onChange={handleChange} />
-          {fieldErrors.email && <p className="form-error">{fieldErrors.email}</p>}
-        </div>
+            <div className="form-field">
+              <label htmlFor="email">Email</label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                placeholder="tu@email.com"
+                value={values.email}
+                onChange={handleChange}
+              />
+              {fieldErrors.email && <p className="form-error">{fieldErrors.email}</p>}
+            </div>
 
-        <div className="form-field">
-          <label htmlFor="subject">Asunto</label>
-          <input id="subject" name="subject" type="text" value={values.subject} onChange={handleChange} />
-          {fieldErrors.subject && <p className="form-error">{fieldErrors.subject}</p>}
-        </div>
+            <div className="form-field">
+              <label htmlFor="subject">Asunto</label>
+              <input
+                id="subject"
+                name="subject"
+                type="text"
+                placeholder="¿De qué quieres hablar?"
+                value={values.subject}
+                onChange={handleChange}
+              />
+              {fieldErrors.subject && <p className="form-error">{fieldErrors.subject}</p>}
+            </div>
 
-        <div className="form-field">
-          <label htmlFor="message">Mensaje</label>
-          <textarea id="message" name="message" rows={6} value={values.message} onChange={handleChange} />
-          {fieldErrors.message && <p className="form-error">{fieldErrors.message}</p>}
-        </div>
+            <div className="form-field">
+              <label htmlFor="message">Mensaje</label>
+              <textarea
+                id="message"
+                name="message"
+                rows={6}
+                placeholder="Escribe tu mensaje…"
+                value={values.message}
+                onChange={handleChange}
+              />
+              {fieldErrors.message && <p className="form-error">{fieldErrors.message}</p>}
+            </div>
 
-        {/* Honeypot: oculto para personas, accesible para bots */}
-        <div className="hp-field" aria-hidden="true">
-          <label htmlFor="website">Web</label>
-          <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" value={values.website} onChange={handleChange} />
-        </div>
+            {/* Honeypot: oculto para personas, accesible para bots */}
+            <div className="hp-field" aria-hidden="true">
+              <label htmlFor="website">Web</label>
+              <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" value={values.website} onChange={handleChange} />
+            </div>
 
-        <button type="submit" className="btn btn-primary" disabled={isSending}>
-          {isSending ? 'Enviando...' : 'Enviar mensaje'}
-        </button>
+            <button type="submit" className="btn btn-primary" disabled={isSending}>
+              {isSending ? 'Enviando...' : 'Enviar mensaje'}
+            </button>
 
-            <div role="status" aria-live="polite">
+            <div role="status" aria-live="polite" className="form-messages">
               {status === 'sent' && <p className="form-success">Mensaje enviado. Gracias, te contesto pronto.</p>}
               {status === 'error' && serverError && <p className="form-error">{serverError}</p>}
             </div>
