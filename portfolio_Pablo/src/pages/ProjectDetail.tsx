@@ -79,16 +79,18 @@ function ProjectDetail() {
       </header>
 
       <div className="project-detail-body">
-        {project.cover && (
-          <img src={project.cover} alt={`Portada del proyecto ${project.title}`} className="project-detail-cover" />
-        )}
+        <div className="project-detail-content-column">
+          {project.cover && (
+            <img src={project.cover} alt={`Portada del proyecto ${project.title}`} className="project-detail-cover" />
+          )}
 
-        <Suspense fallback={<div className="project-detail-loading">Cargando contenido...</div>}>
-          <ProjectContent
-            markdown={markdown}
-            onHeadingsExtracted={setHeadings}
-          />
-        </Suspense>
+          <Suspense fallback={<div className="project-detail-loading">Cargando contenido...</div>}>
+            <ProjectContent
+              markdown={markdown}
+              onHeadingsExtracted={setHeadings}
+            />
+          </Suspense>
+        </div>
 
         <Suspense fallback={null}>
           <ProjectToc headings={headings} activeId={activeId} />

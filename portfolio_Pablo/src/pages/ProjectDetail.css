@@ -92,19 +92,6 @@
   padding: 10px 20px;
 }
 
-/* Imagen de portada */
-.project-detail-cover {
-  width: 100%;
-  max-width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  display: block;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  margin: 24px 0;
-}
-
 /* Body: contenido + TOC lado a lado */
 .project-detail-body {
   display: grid;
@@ -113,9 +100,22 @@
   align-items: start;
 }
 
-.project-detail-body > .project-detail-cover {
-  grid-column: 1;
-  margin: 0 0 24px 0;
+/* Columna del contenido (imagen + texto) */
+.project-detail-content-column {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.project-detail-cover {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 40px;
 }
 
 .project-detail-loading {
