@@ -101,6 +101,16 @@ export const cvProjects: CvProject[] = [
     slug: 'biblioteca-api',
   },
   {
+    title: 'Portfolio personal',
+    tools: ['React', 'TypeScript', 'Node.js', 'Express', 'Caddy'],
+    type: 'Personal',
+    bullets: [
+      'Web en React y TypeScript con API propia en Node.js para el formulario de contacto, desplegada en mi VPS.',
+    ],
+    repo: 'https://github.com/pesquinascordero-it/portfolio_pablo',
+    slug: 'portfolio-personal',
+  },
+  {
     title: 'TFG: Machine Learning para identificar la vía ALT en datos genómicos tumorales',
     tools: ['Python', 'pandas', 'scikit-learn', 'XGBoost', 'LightGBM', 'Optuna', 'SHAP', 'TabPFN'],
     type: 'Académico',
