@@ -114,7 +114,7 @@
 }
 
 .project-detail-body > .project-detail-cover {
-  grid-column: 1 / -1;
+  grid-column: 1;
   margin: 0 0 24px 0;
 }
 
