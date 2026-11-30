@@ -1,7 +1,8 @@
 import './Specialties.css'
 
 interface Specialty {
-  title: string
+  titleLine1: string
+  titleLine2: string
   color: string
   icon: string
   description: string
@@ -9,68 +10,58 @@ interface Specialty {
 
 const specialtiesConfig: Specialty[] = [
   {
-    title: 'Backend y APIs',
+    titleLine1: 'Desarrollo',
+    titleLine2: 'Backend y APIs',
     color: '#8b3dff',
     icon: '</>',
     description:
-      'Desarrollo APIs REST con Java (Spring Boot) y Node.js, conectadas a bases de datos relacionales como PostgreSQL y MySQL.',
+      'APIs REST en Java y Node.js, con validación de datos, gestión de errores y bases de datos relacionales.',
   },
   {
-    title: 'Testing y QA',
+    titleLine1: 'Testing',
+    titleLine2: 'y QA',
     color: '#4fd1e0',
     icon: '[✓]',
     description:
-      '7 meses en Acciona automatizando pruebas de regresión en Java con Appium y Cucumber, ejecutadas desde Jenkins y BrowserStack.',
+      'Automaticé pruebas de regresión en Java durante mis prácticas en Acciona, ejecutadas desde Jenkins.',
   },
   {
-    title: 'Cloud y DevOps',
+    titleLine1: 'Cloud',
+    titleLine2: 'y despliegue',
     color: '#f97316',
     icon: '{⚙}',
     description:
-      'Monitorización de microservicios en AWS y despliegue de mis proyectos en un servidor Linux con Caddy, systemd y Bash.',
+      'Monitorización de microservicios en AWS y proyectos propios desplegados en mi servidor Linux.',
   },
 ]
-
-const CODE_SNIPPET = `@Service
-public class CompraService {
-    private final AforoEstadio aforo;
-    private final CarritoCompra carrito;
-
-    public CompraService(AforoEstadio aforo,
-                        CarritoCompra carrito) {
-        this.aforo = aforo;
-        this.carrito = carrito;
-    }
-
-    public RespuestaCompra comprar() {
-        boolean vendida = aforo.venderButaca();
-        if (!vendida) return null;
-        return new RespuestaCompra(...);
-    }
-}`
 
 function Specialties() {
   return (
     <section className="specialties-section" id="especialidades">
-      <div className="specialties-code-bg" aria-hidden="true">
-        <pre>{CODE_SNIPPET}</pre>
-      </div>
-
       <h2 className="specialties-title">Especialidades</h2>
       <div className="specialties-grid">
         {specialtiesConfig.map((specialty) => (
           <div
-            key={specialty.title}
+            key={specialty.titleLine1}
             className="specialty-card"
             style={{ '--line-color': specialty.color } as React.CSSProperties}
             data-reveal
           >
             <div className="specialty-header">
               <span className="specialty-icon">{specialty.icon}</span>
-              <h3 className="specialty-card-title">{specialty.title}</h3>
+              <div className="specialty-card-title">
+                <div className="title-line-1">{specialty.titleLine1}</div>
+                <div className="title-line-2">{specialty.titleLine2}</div>
+              </div>
             </div>
             <div className="specialty-description-wrapper">
-              <h3 className="specialty-description">{specialty.description}</h3>
+              <div className="specialty-description-tags">
+                <span className="tag-open">&lt;h3&gt;</span>
+              </div>
+              <p className="specialty-description">{specialty.description}</p>
+              <div className="specialty-description-tags">
+                <span className="tag-close">&lt;/h3&gt;</span>
+              </div>
             </div>
           </div>
         ))}
