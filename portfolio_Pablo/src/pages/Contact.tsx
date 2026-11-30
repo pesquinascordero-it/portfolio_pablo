@@ -128,10 +128,15 @@ function Contact() {
           <p className="contact-intro">¿Tienes una oferta o un proyecto en el que pueda ayudar? Escríbeme por el formulario o por cualquiera de estos canales.</p>
         </header>
 
-        {/* Contact cards in a row */}
+        {/* Contact cards in a 2x2 grid */}
         <div className="contact-cards">
           {contacts.map((contact) => {
             const Icon = contact.icon
+            // Add wbr after @ in email for proper line breaking
+            let displayValue = contact.value
+            if (contact.label === 'Email') {
+              displayValue = contact.value.replace('@', '@\u200b') // zero-width space after @
+            }
             return (
               <a
                 key={contact.label}
@@ -145,7 +150,7 @@ function Contact() {
                 </div>
                 <div className="contact-card-content">
                   <span className="contact-card-label">{contact.label.toUpperCase()}</span>
-                  <span className="contact-card-value">{contact.value}</span>
+                  <span className="contact-card-value">{displayValue}</span>
                 </div>
               </a>
             )

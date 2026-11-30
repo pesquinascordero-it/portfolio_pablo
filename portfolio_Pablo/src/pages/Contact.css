@@ -46,25 +46,25 @@
   max-width: 100%;
 }
 
-/* ── TARJETAS DE CONTACTO EN FILA ── */
+/* ── TARJETAS DE CONTACTO EN GRID 2×2 ── */
 .contact-cards {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 16px;
 }
 
 .contact-card {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  padding: 20px 16px;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 4px;
   text-decoration: none;
   color: inherit;
-  text-align: center;
+  text-align: left;
   transition: all 0.3s ease;
 
   &:hover {
@@ -80,13 +80,14 @@
 
 .contact-card-icon {
   flex-shrink: 0;
-  width: 24px;
-  height: 24px;
+  width: 28px;
+  height: 28px;
   display: flex;
   align-items: center;
   justify-content: center;
   color: var(--neon-cyan);
   transition: color 0.3s ease;
+  margin-top: 2px;
 
   svg {
     width: 100%;
@@ -99,7 +100,7 @@
   flex-direction: column;
   gap: 4px;
   flex: 1;
-  width: 100%;
+  text-align: left;
 }
 
 .contact-card-label {
@@ -113,8 +114,9 @@
 .contact-card-value {
   font: 400 13px var(--mono);
   color: var(--text-h);
-  overflow-wrap: anywhere;
   word-break: break-word;
+  overflow-wrap: break-word;
+  line-height: 1.4;
 }
 
 /* ── FORMULARIO TIPO VENTANA ── */
@@ -125,20 +127,37 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  transition: border-color 0.3s ease;
+
+  .contact-form {
+    &:focus-within {
+      & ~ .form-window-header,
+      & {
+        border-color: var(--neon-cyan);
+      }
+    }
+  }
+}
+
+/* Focus effect on form wrapper when form is focused */
+.contact-form-wrapper:has(.contact-form:focus-within) {
+  border-color: var(--neon-cyan);
 }
 
 .form-window-header {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
   padding: 12px 16px;
   background: rgba(255, 255, 255, 0.03);
   border-bottom: 1px solid var(--border);
+  transition: border-color 0.3s ease;
 }
 
 .form-window-dots {
   display: flex;
-  gap: 8px;
+  gap: 6px;
+  flex-shrink: 0;
 }
 
 .window-dot {
@@ -275,13 +294,6 @@
 
 /* ── RESPONSIVE ── */
 
-/* Tablet: 1024px */
-@media (max-width: 1024px) {
-  .contact-cards {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
 /* Tablet: 768px */
 @media (max-width: 768px) {
   .contact-page {
@@ -306,20 +318,7 @@
   }
 
   .contact-card {
-    flex-direction: row;
-    text-align: left;
     gap: 16px;
-  }
-
-  .contact-card-icon {
-    width: 20px;
-    height: 20px;
-    flex-shrink: 0;
-  }
-
-  .contact-card-content {
-    flex: 1;
-    text-align: left;
   }
 
   .form-actions {
