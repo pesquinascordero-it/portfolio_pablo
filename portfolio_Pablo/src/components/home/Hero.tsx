@@ -182,7 +182,7 @@ print(f'Random Forest Score: {rf.score(X, y):.4f}')`
       </div>
 
       <div className="hero-content">
-        <h1 className="hero-name">{displayedName}</h1>
+        <h1 className="hero-name titulo-1">{displayedName}</h1>
         <p className="hero-role">
           {displayedSubtitle}
           <span className="hero-cursor" aria-hidden="true">▌</span>
@@ -194,11 +194,11 @@ print(f'Random Forest Score: {rf.score(X, y):.4f}')`
       </div>
 
       <a
-        href="#especialidades"
+        href="#experiencia"
         className="hero-scroll-button"
         onClick={(e) => {
           e.preventDefault();
-          const target = document.getElementById('especialidades');
+          const target = document.getElementById('experiencia');
           if (target) {
             target.scrollIntoView({ behavior: 'smooth' });
           }

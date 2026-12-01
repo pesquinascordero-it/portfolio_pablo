@@ -6,8 +6,6 @@
 
 .specialties-title {
   position: relative;
-  font: 800 clamp(1.8rem, 3vw, 2.4rem) var(--heading);
-  color: var(--text-h);
   text-align: center;
   margin: 0 0 60px 0;
   z-index: 1;
