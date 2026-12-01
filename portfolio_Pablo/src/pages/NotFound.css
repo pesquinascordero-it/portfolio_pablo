@@ -114,27 +114,40 @@
 }
 
 .terminal-input-line {
-  display: flex;
-  gap: 8px;
-  align-items: center;
+  display: block;
   margin-top: 8px;
   position: relative;
+  font: 14px var(--mono);
+  color: var(--text-h);
+  white-space: pre-wrap;
+  word-break: break-all;
+  min-height: 1.2em;
+  cursor: text;
 }
 
 .terminal-input {
+  position: absolute;
+  opacity: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
   font: 14px var(--mono);
   background: transparent;
   border: none;
-  color: var(--text-h);
   padding: 0;
   outline: none;
-  flex: 1;
   caret-color: transparent;
+  z-index: 10;
 }
 
 .terminal-input::placeholder {
   color: var(--text);
   opacity: 0.5;
+}
+
+.terminal-text {
+  display: inline;
+  white-space: pre-wrap;
 }
 
 @keyframes blink {
@@ -160,9 +173,15 @@
   width: 1ch;
   height: 1.2em;
   background: #ff7a59;
-  color: transparent;
-  margin-left: 0;
+  color: #0d0d0d;
+  font: 14px var(--mono);
+  font-weight: 400;
+  margin: 0;
+  padding: 0;
   vertical-align: text-bottom;
+  line-height: 1.2em;
+  text-align: center;
+  overflow: hidden;
 }
 
 .terminal-cursor.blinking {

@@ -21,8 +21,10 @@ function NotFound() {
   const [hasFocus, setHasFocus] = useState(false)
   const [isBlinking, setIsBlinking] = useState(true)
   const [lastTypingTime, setLastTypingTime] = useState(Date.now())
+  const [selectionStart, setSelectionStart] = useState(0)
   const inputRef = useRef<HTMLInputElement>(null)
   const outputRef = useRef<HTMLDivElement>(null)
+  const terminalInputLineRef = useRef<HTMLDivElement>(null)
   const blinkTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   // Inicializar terminal
@@ -157,6 +159,7 @@ function NotFound() {
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const newInput = e.target.value
     setInput(newInput)
+    setSelectionStart(e.target.selectionStart || 0)
     setLastTypingTime(Date.now())
   }
 
@@ -164,13 +167,23 @@ function NotFound() {
     if (e.key === 'Enter') {
       handleCommand(input)
       setInput('')
+      setSelectionStart(0)
     } else if (e.key === 'ArrowUp') {
       e.preventDefault()
       setLastTypingTime(Date.now())
       if (historyIndex < history.length - 1) {
         const newIndex = historyIndex + 1
         setHistoryIndex(newIndex)
-        setInput(history[history.length - 1 - newIndex])
+        const newInput = history[history.length - 1 - newIndex]
+        setInput(newInput)
+        // Posicionar cursor al final
+        setTimeout(() => {
+          if (inputRef.current) {
+            inputRef.current.selectionStart = newInput.length
+            inputRef.current.selectionEnd = newInput.length
+            setSelectionStart(newInput.length)
+          }
+        }, 0)
       }
     } else if (e.key === 'ArrowDown') {
       e.preventDefault()
@@ -178,11 +191,29 @@ function NotFound() {
       if (historyIndex > 0) {
         const newIndex = historyIndex - 1
         setHistoryIndex(newIndex)
-        setInput(history[history.length - 1 - newIndex])
+        const newInput = history[history.length - 1 - newIndex]
+        setInput(newInput)
+        // Posicionar cursor al final
+        setTimeout(() => {
+          if (inputRef.current) {
+            inputRef.current.selectionStart = newInput.length
+            inputRef.current.selectionEnd = newInput.length
+            setSelectionStart(newInput.length)
+          }
+        }, 0)
       } else if (historyIndex === 0) {
         setHistoryIndex(-1)
         setInput('')
+        setSelectionStart(0)
       }
+    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      setLastTypingTime(Date.now())
+      // Dejar que el input maneje el movimiento, luego capturar la posición
+      setTimeout(() => {
+        if (inputRef.current) {
+          setSelectionStart(inputRef.current.selectionStart || 0)
+        }
+      }, 0)
     } else {
       // Cualquier otra tecla
       setLastTypingTime(Date.now())
@@ -229,8 +260,13 @@ function NotFound() {
             </div>
           ))}
 
-          <div className="terminal-input-line">
-            <span className="prompt">pablo@portfolio:~$</span>
+          <div
+            className="terminal-input-line"
+            ref={terminalInputLineRef}
+            onClick={() => inputRef.current?.focus()}
+            role="textbox"
+            tabIndex={-1}
+          >
             <label htmlFor="terminal-input" className="sr-only">
               Escribe un comando
             </label>
@@ -250,11 +286,16 @@ function NotFound() {
               autoCorrect="off"
               autoCapitalize="off"
             />
+            <span className="prompt">pablo@portfolio:~$ </span>
+            <span className="terminal-text">{input.substring(0, selectionStart)}</span>
             {hasFocus && (
               <span
                 className={`terminal-cursor ${isBlinking ? 'blinking' : ''}`}
-              />
+              >
+                {input[selectionStart] || ' '}
+              </span>
             )}
+            <span className="terminal-text">{input.substring(selectionStart + (input[selectionStart] ? 1 : 0))}</span>
           </div>
         </div>
       </div>
