@@ -18,8 +18,12 @@ function NotFound() {
   const [history, setHistory] = useState<string[]>([])
   const [historyIndex, setHistoryIndex] = useState(-1)
   const [gameActive, setGameActive] = useState(false)
+  const [hasFocus, setHasFocus] = useState(false)
+  const [isBlinking, setIsBlinking] = useState(true)
+  const [lastTypingTime, setLastTypingTime] = useState(Date.now())
   const inputRef = useRef<HTMLInputElement>(null)
   const outputRef = useRef<HTMLDivElement>(null)
+  const blinkTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   // Inicializar terminal
   useEffect(() => {
@@ -29,7 +33,40 @@ function NotFound() {
       { type: 'output', content: "Escribe 'help' para ver los comandos." },
     ])
     inputRef.current?.focus()
+    setHasFocus(true)
   }, [location.pathname])
+
+  // Manejar parpadeo del cursor
+  useEffect(() => {
+    if (!hasFocus) {
+      setIsBlinking(false)
+      return
+    }
+
+    const now = Date.now()
+    const timeSinceTyping = now - lastTypingTime
+
+    // Si fue escrito hace poco, no parpadea
+    if (timeSinceTyping < 500) {
+      setIsBlinking(true)
+      if (blinkTimeoutRef.current) clearTimeout(blinkTimeoutRef.current)
+      blinkTimeoutRef.current = setTimeout(() => {
+        // Después de 0.5s, inicia el parpadeo
+        setIsBlinking(false)
+      }, 500)
+    } else {
+      // Parpadeo normal
+      setIsBlinking(false)
+      if (blinkTimeoutRef.current) clearTimeout(blinkTimeoutRef.current)
+      blinkTimeoutRef.current = setTimeout(() => {
+        setIsBlinking(true)
+      }, 500)
+    }
+
+    return () => {
+      if (blinkTimeoutRef.current) clearTimeout(blinkTimeoutRef.current)
+    }
+  }, [hasFocus, lastTypingTime, isBlinking])
 
   // Auto-scroll al agregar líneas
   useEffect(() => {
@@ -117,12 +154,19 @@ function NotFound() {
     }
   }
 
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const newInput = e.target.value
+    setInput(newInput)
+    setLastTypingTime(Date.now())
+  }
+
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Enter') {
       handleCommand(input)
       setInput('')
     } else if (e.key === 'ArrowUp') {
       e.preventDefault()
+      setLastTypingTime(Date.now())
       if (historyIndex < history.length - 1) {
         const newIndex = historyIndex + 1
         setHistoryIndex(newIndex)
@@ -130,6 +174,7 @@ function NotFound() {
       }
     } else if (e.key === 'ArrowDown') {
       e.preventDefault()
+      setLastTypingTime(Date.now())
       if (historyIndex > 0) {
         const newIndex = historyIndex - 1
         setHistoryIndex(newIndex)
@@ -138,7 +183,20 @@ function NotFound() {
         setHistoryIndex(-1)
         setInput('')
       }
+    } else {
+      // Cualquier otra tecla
+      setLastTypingTime(Date.now())
     }
+  }
+
+  const handleInputFocus = () => {
+    setHasFocus(true)
+    setIsBlinking(true)
+  }
+
+  const handleInputBlur = () => {
+    setHasFocus(false)
+    setIsBlinking(false)
   }
 
   if (gameActive) {
@@ -149,7 +207,7 @@ function NotFound() {
     <div className="notfound-container">
       <div className="notfound-header">
         <p className="notfound-title titulo-1">404</p>
-        <p className="notfound-subtitle texto">Esta no es la clase de ballet.</p>
+        <p className="notfound-subtitle texto">Esta ruta no existe… todavía.</p>
       </div>
 
       <div className="terminal-window">
@@ -181,12 +239,22 @@ function NotFound() {
               ref={inputRef}
               type="text"
               value={input}
-              onChange={(e) => setInput(e.target.value)}
+              onChange={handleChange}
               onKeyDown={handleKeyDown}
+              onFocus={handleInputFocus}
+              onBlur={handleInputBlur}
               className="terminal-input"
               autoFocus
               spellCheck="false"
+              autoComplete="off"
+              autoCorrect="off"
+              autoCapitalize="off"
             />
+            {hasFocus && (
+              <span
+                className={`terminal-cursor ${isBlinking ? 'blinking' : ''}`}
+              />
+            )}
           </div>
         </div>
       </div>

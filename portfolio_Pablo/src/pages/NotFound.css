@@ -129,7 +129,7 @@
   padding: 0;
   outline: none;
   flex: 1;
-  caret-color: #ff7a59;
+  caret-color: transparent;
 }
 
 .terminal-input::placeholder {
@@ -144,6 +144,29 @@
   50%, 100% {
     opacity: 0;
   }
+}
+
+@keyframes parpadeo {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.terminal-cursor {
+  display: inline-block;
+  width: 1ch;
+  height: 1.2em;
+  background: #ff7a59;
+  color: transparent;
+  margin-left: 0;
+  vertical-align: text-bottom;
+}
+
+.terminal-cursor.blinking {
+  animation: parpadeo 1s steps(1) infinite;
 }
 
 /* Scrollbar personalizado */
