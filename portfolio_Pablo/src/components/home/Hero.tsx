@@ -97,28 +97,35 @@ function Hero() {
 public class CompraService {
   private final AforoEstadio aforo;
   private final CarritoCompra carrito;
-  public RespuestaCompra comprar() {
-    boolean vendida = aforo.venderButaca();
-    if (!vendida) return null;
+  public RespuestaCompra comprar(Usuario user, Evento evento) {
+    boolean vendida = aforo.venderButaca(evento.getId());
+    if (!vendida) throw new ButacasAgotadasException();
+    return carrito.registrarCompra(user, evento);
   }
 }
 
-app.get('/aforo', (req, res) => {
-  const libres = biblioteca.getAforo();
-  res.json({ libre: libres });
+app.get('/aforo/:evento', async (req, res) => {
+  const libres = await biblioteca.getAforoDisponible(req.params.evento);
+  const eventos = await db.query('SELECT * FROM eventos WHERE activo = true');
+  res.json({ disponible: libres, totalEventos: eventos.length });
 });
 
 class GestorPruebas:
-    def ejecutar_test(self, caso):
-        resultado = self.motor.ejecuta(caso)
-        return resultado.exito
+    def ejecutar_test(self, caso_prueba):
+        try:
+            resultado = self.motor.ejecuta(caso_prueba)
+            self.logger.info(f'Test {caso_prueba.id} completado')
+            return resultado.exito and resultado.tiempo < 5000
+        except Exception as e:
+            self.logger.error(f'Error: {e}')
 
-@Component
+@Component @Transactional
 public class AforoEstadio {
-  private static volatile int butacas = 5;
-  public synchronized boolean venderButaca() {
+  private static volatile int butacas = 5000;
+  public synchronized boolean venderButaca(Long eventoId) {
     if (butacas > 0) {
       butacas--;
+      auditLog.registrar('VENTA', eventoId);
       return true;
     }
     return false;
@@ -128,15 +135,7 @@ public class AforoEstadio {
   return (
     <section className="home-hero">
       <div className="hero-background" aria-hidden="true">
-        <div className="hero-bg-column hero-bg-col-1">
-          {codeBackground}
-          {codeBackground}
-        </div>
-        <div className="hero-bg-column hero-bg-col-2">
-          {codeBackground}
-          {codeBackground}
-        </div>
-        <div className="hero-bg-column hero-bg-col-3">
+        <div className="hero-bg-sphere">
           {codeBackground}
           {codeBackground}
         </div>
