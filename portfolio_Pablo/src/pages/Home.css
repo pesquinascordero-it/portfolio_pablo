@@ -4,6 +4,28 @@
   gap: 0;
 }
 
+/* Contenedor de pantalla completa: carrusel + experiencia + CTA */
+.home-pantalla {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100svh - var(--header-h));
+  scroll-margin-top: var(--header-h);
+}
+
+/* TechStack: altura normal */
+.home-pantalla > .tech-stack {
+  flex-shrink: 0;
+}
+
+/* Specialties y CTA: reparten el espacio restante */
+.home-pantalla > .specialties-section,
+.home-pantalla > .cta-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
 /* Importado aquí para disponibilidad en Home.css */
 .home-hero {
   /* Estilos en Hero.css */

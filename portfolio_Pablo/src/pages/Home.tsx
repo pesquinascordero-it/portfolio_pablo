@@ -8,9 +8,11 @@ function Home() {
   return (
     <div className="home">
       <Hero />
-      <TechStack />
-      <Specialties />
-      <CTA />
+      <div id="experiencia" className="home-pantalla">
+        <TechStack />
+        <Specialties />
+        <CTA />
+      </div>
     </div>
   )
 }
