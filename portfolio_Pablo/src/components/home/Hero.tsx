@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
-import { profile } from '../../data/cv'
 import './Hero.css'
 
 const SUBTITLES = [
@@ -28,7 +27,7 @@ function Hero() {
 
   // Animate name on mount only
   useEffect(() => {
-    const name = profile.name.toUpperCase()
+    const name = 'PABLO ESQUINAS'
     let charIdx = 0
 
     const animateName = () => {

@@ -58,7 +58,7 @@
 }
 
 .hero-name {
-  font: 800 clamp(2.5rem, 12vw, 6rem) var(--heading);
+  font: 700 clamp(2.5rem, 12vw, 6rem) 'Montserrat', system-ui, sans-serif;
   color: var(--text-h);
   margin: 0;
   letter-spacing: -0.02em;
