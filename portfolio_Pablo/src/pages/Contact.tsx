@@ -95,7 +95,7 @@ function Contact() {
   useEffect(() => {
     if (textareaRef.current) {
       const textarea = textareaRef.current
-      const lineHeight = parseInt(window.getComputedStyle(textarea).lineHeight)
+      const lineHeight = parseFloat(window.getComputedStyle(textarea).lineHeight)
       textarea.style.height = `${minRows * lineHeight}px`
     }
   }, [])
@@ -111,7 +111,7 @@ function Contact() {
       textarea.style.height = 'auto'
 
       // Calculate how many rows are needed
-      const lineHeight = parseInt(window.getComputedStyle(textarea).lineHeight)
+      const lineHeight = parseFloat(window.getComputedStyle(textarea).lineHeight)
       const scrollHeight = textarea.scrollHeight
       const rows = Math.ceil(scrollHeight / lineHeight)
 
