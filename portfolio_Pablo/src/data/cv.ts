@@ -29,7 +29,7 @@ export const skills = [
   { category: 'Backend y APIs', items: ['Spring Boot', 'API REST', 'Java EE (Servlets)', 'GlassFish', 'Node.js'] },
   { category: 'Bases de datos', items: ['PostgreSQL', 'MySQL'] },
   { category: 'Cloud y DevOps', items: ['AWS', 'Jenkins (CI/CD)', 'Git', 'GitLab', 'Dynatrace', 'Linux', 'Caddy'] },
-  { category: 'Testing', items: ['Appium', 'Cucumber', 'BrowserStack', 'pruebas funcionales', 'de regresión y de carga'] },
+  { category: 'Testing', items: ['Appium', 'Cucumber', 'BrowserStack', 'Testing'] },
   { category: 'Frontend y móvil', items: ['React', 'Ionic', 'HTML', 'CSS'] },
   { category: 'Fundamentos', items: ['POO', 'programación funcional', 'estructuras de datos y algoritmos'] },
   { category: 'Organización', items: ['Jira', 'Confluence'] },

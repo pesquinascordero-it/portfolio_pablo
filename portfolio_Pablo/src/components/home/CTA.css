@@ -46,11 +46,11 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 14px 16px;
+  padding: 16px 20px;
   border: 1px solid var(--border);
   background: transparent;
   color: var(--text);
-  font: 12px var(--mono);
+  font: 13px var(--mono);
   text-decoration: none;
   border-radius: 6px;
   cursor: pointer;
