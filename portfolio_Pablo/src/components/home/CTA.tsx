@@ -41,8 +41,8 @@ function CTA() {
     <section className="cta-section" data-reveal>
       <div className="cta-container">
         <div className="cta-content">
-          <h2 className="cta-title">Disponible para nuevas oportunidades</h2>
-          <p className="cta-text">¿Tienes una oferta o un proyecto en el que pueda ayudar? Hablemos.</p>
+          <h2 className="cta-title subtitulo">¿Hablamos?</h2>
+          <p className="cta-text">¿Tienes una oferta o un proyecto en el que pueda ayudar? Escríbeme.</p>
         </div>
         <div className="cta-buttons">
           {buttons.map((btn) => {
