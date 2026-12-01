@@ -188,7 +188,7 @@ print(f'Random Forest Score: {rf.score(X, y):.4f}')`
           <span className="hero-cursor" aria-hidden="true">▌</span>
         </p>
         <div className="hero-actions">
-          <Link to="/proyectos" className="btn btn-primary">Ver proyectos</Link>
+          <Link to="/proyectos" className="btn">Ver proyectos</Link>
           <Link to="/contacto" className="btn">Contactar</Link>
         </div>
       </div>

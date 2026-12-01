@@ -253,7 +253,7 @@ function Contact() {
               <div className="char-counter">
                 <span>{messageLength} / {maxLength}</span>
               </div>
-              <button type="submit" className="btn btn-primary" disabled={isSending}>
+              <button type="submit" className="btn" disabled={isSending}>
                 {isSending ? 'Enviando...' : 'Enviar mensaje →'}
               </button>
             </div>

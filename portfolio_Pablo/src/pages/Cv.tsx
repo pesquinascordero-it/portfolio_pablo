@@ -56,7 +56,7 @@ function Cv() {
                 <GitHubIcon /> GitHub
               </a>
             </address>
-            <a href="/CV-Pablo-Esquinas-Cordero.pdf" download className="btn btn-primary cv-download">
+            <a href="/CV-Pablo-Esquinas-Cordero.pdf" download className="btn cv-download">
               Descargar CV (PDF)
             </a>
           </div>

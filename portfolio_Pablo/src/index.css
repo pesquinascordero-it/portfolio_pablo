@@ -132,9 +132,11 @@ code:not(pre *) {
    Componentes compartidos
    ========================================================================== */
 .btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 8px;
   padding: 12px 22px;
   font: 500 13px/1 var(--mono);
   letter-spacing: 0.1em;
@@ -144,12 +146,36 @@ code:not(pre *) {
   background: transparent;
   border: 1px solid var(--neon-cyan);
   border-radius: 2px;
-  box-shadow: 0 0 10px rgba(79, 209, 224, 0.2);
-  transition: box-shadow 0.2s, background 0.2s, color 0.2s;
+  overflow: hidden;
+  cursor: pointer;
+  transition: color 0.3s ease;
+  z-index: 0;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--neon-cyan);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+    z-index: -1;
+  }
+
+  > * {
+    position: relative;
+    z-index: 1;
+  }
 
   &:hover {
-    background: rgba(79, 209, 224, 0.12);
-    box-shadow: var(--glow-cyan);
+    color: #141318;
+
+    &::before {
+      transform: scaleX(1);
+    }
   }
 
   &:focus-visible {
@@ -162,11 +188,14 @@ code:not(pre *) {
   color: #111111;
   background: var(--neon-cyan);
   border-color: var(--neon-cyan);
-  box-shadow: var(--glow-cyan);
+
+  &::before {
+    display: none;
+  }
 
   &:hover {
     background: var(--turquesa-dark);
-    box-shadow: 0 0 12px rgba(79, 209, 224, 0.7), 0 0 32px rgba(79, 209, 224, 0.35);
+    color: #111111;
   }
 }
 

@@ -193,7 +193,7 @@ function NotFound() {
       </div>
 
       <div className="notfound-footer">
-        <a href="/" className="btn btn-primary" onClick={(e) => { e.preventDefault(); navigate('/') }}>
+        <a href="/" className="btn" onClick={(e) => { e.preventDefault(); navigate('/') }}>
           Ir a la página principal
         </a>
       </div>

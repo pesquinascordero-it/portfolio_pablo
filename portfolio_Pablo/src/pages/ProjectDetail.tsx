@@ -70,7 +70,7 @@ function ProjectDetail() {
               </a>
             )}
             {project.demo && (
-              <a href={project.demo} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+              <a href={project.demo} target="_blank" rel="noopener noreferrer" className="btn">
                 Ver demo
               </a>
             )}
