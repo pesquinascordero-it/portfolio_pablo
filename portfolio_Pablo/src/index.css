@@ -45,10 +45,7 @@
   --titulo-1-letter-spacing: -0.02em;
   --titulo-1-line-height: 1;
 
-  --subtitulo-min: calc(2.5rem * 0.8);
-  --subtitulo-vw: calc(12vw * 0.8);
-  --subtitulo-max: calc(6rem * 0.8);
-  --subtitulo-font: 600 clamp(var(--subtitulo-min), var(--subtitulo-vw), var(--subtitulo-max)) 'Montserrat', system-ui, sans-serif;
+  --subtitulo-font: 600 clamp(2rem, 3.4vw, 3.5rem) 'Montserrat', system-ui, sans-serif;
   --subtitulo-letter-spacing: 0.05em;
   --subtitulo-line-height: 1.2;
 

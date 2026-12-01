@@ -18,12 +18,12 @@ const specialtiesConfig: Specialty[] = [
       'APIs REST en Java y Node.js, con validación de datos, gestión de errores y bases de datos relacionales.',
   },
   {
-    titleLine1: 'Testing',
+    titleLine1: 'Automatización',
     titleLine2: 'y QA',
     color: '#ff7a59',
     icon: '[✓]',
     description:
-      'Automaticé pruebas de regresión en Java durante mis prácticas en Acciona, ejecutadas desde Jenkins.',
+      'Automatización de pruebas de regresión en Java con Appium y Cucumber durante las prácticas en Acciona, ejecutadas desde Jenkins.',
   },
   {
     titleLine1: 'Cloud',
@@ -31,7 +31,7 @@ const specialtiesConfig: Specialty[] = [
     color: '#f5a524',
     icon: '{⚙}',
     description:
-      'Monitorización de microservicios en AWS y proyectos propios desplegados en mi servidor Linux.',
+      'Monitorización de microservicios en AWS y proyectos propios desplegados en un servidor Linux.',
   },
 ]
 
@@ -50,8 +50,8 @@ function Specialties() {
             <div className="specialty-header">
               <span className="specialty-icon">{specialty.icon}</span>
               <div className="specialty-card-title">
-                <div className="title-line-1">{specialty.titleLine1}</div>
-                <div className="title-line-2">{specialty.titleLine2}</div>
+                <div className="title-line-1 subtitulo-2">{specialty.titleLine1}</div>
+                <div className="title-line-2 subtitulo-2">{specialty.titleLine2}</div>
               </div>
             </div>
             <div className="specialty-description-wrapper">

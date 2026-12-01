@@ -84,21 +84,22 @@
 .specialty-card-title {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 0;
 }
 
 .title-line-1 {
-  font: 700 1.6rem var(--heading);
   color: var(--line-color);
   position: relative;
   display: inline-block;
   width: fit-content;
+  margin: 0;
+  line-height: 1.15;
 }
 
 .title-line-2 {
-  font: 700 1.6rem var(--heading);
   color: var(--text-h);
   margin: 0;
+  line-height: 1.15;
 }
 
 .specialty-description-wrapper {
