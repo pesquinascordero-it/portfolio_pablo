@@ -92,52 +92,71 @@ function Hero() {
     }
   }, [])
 
-  const codeBackground = `
+  const codeBackgroundLeft = `
 @Service
 public class CompraService {
   private final AforoEstadio aforo;
   private final CarritoCompra carrito;
-  public RespuestaCompra comprar(Usuario user, Evento evento) {
-    boolean vendida = aforo.venderButaca(evento.getId());
-    if (!vendida) throw new ButacasAgotadasException();
-    return carrito.registrarCompra(user, evento);
+  public RespuestaCompra comprar(Usuario user) {
+    boolean vendida = aforo.venderButaca();
+    if (!vendida) {
+      throw new ButacasAgotadasException();
+    }
+    return carrito.registrarCompra(user);
   }
 }
-
-app.get('/aforo/:evento', async (req, res) => {
-  const libres = await biblioteca.getAforoDisponible(req.params.evento);
-  const eventos = await db.query('SELECT * FROM eventos WHERE activo = true');
-  res.json({ disponible: libres, totalEventos: eventos.length });
-});
-
-class GestorPruebas:
-    def ejecutar_test(self, caso_prueba):
-        try:
-            resultado = self.motor.ejecuta(caso_prueba)
-            self.logger.info(f'Test {caso_prueba.id} completado')
-            return resultado.exito and resultado.tiempo < 5000
-        except Exception as e:
-            self.logger.error(f'Error: {e}')
 
 @Component @Transactional
 public class AforoEstadio {
   private static volatile int butacas = 5000;
-  public synchronized boolean venderButaca(Long eventoId) {
+  public synchronized boolean venderButaca() {
     if (butacas > 0) {
       butacas--;
-      auditLog.registrar('VENTA', eventoId);
+      auditLog.registrar('VENTA');
       return true;
     }
     return false;
   }
 }`
 
+  const codeBackgroundRight = `
+app.get('/aforo/:evento', async (req, res) => {
+  try {
+    const libres = await biblioteca
+      .getAforoDisponible(req.params.evento);
+    const eventos = await db.query(
+      'SELECT * FROM eventos WHERE activo = true'
+    );
+    res.json({
+      disponible: libres,
+      totalEventos: eventos.length
+    });
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
+class GestorPruebas:
+    def ejecutar_test(self, caso_prueba):
+        try:
+            resultado = self.motor.ejecuta(caso_prueba)
+            self.logger.info(f'Test completado')
+            return resultado.exito and resultado.tiempo < 5000
+        except Exception as e:
+            self.logger.error(f'Error: {e}')`
+
   return (
     <section className="home-hero">
       <div className="hero-background" aria-hidden="true">
         <div className="hero-bg-sphere">
-          {codeBackground}
-          {codeBackground}
+          <div className="hero-bg-col-1">
+            {codeBackgroundLeft}
+            {codeBackgroundLeft}
+          </div>
+          <div className="hero-bg-col-2">
+            {codeBackgroundRight}
+            {codeBackgroundRight}
+          </div>
         </div>
       </div>
 

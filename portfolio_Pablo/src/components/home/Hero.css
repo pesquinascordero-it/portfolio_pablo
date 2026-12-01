@@ -30,25 +30,48 @@
   line-height: 1.4;
   white-space: pre-wrap;
   word-break: break-all;
-  text-align: left;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
   padding-left: 20px;
-  animation: scroll-up 40s linear infinite;
   filter: blur(0.5px);
   background: linear-gradient(180deg, transparent 0%, var(--bg) 50%, transparent 100%);
   mask-image: radial-gradient(circle at 50% 50%, transparent 15%, rgba(0, 0, 0, 0.1) 45%, rgba(0, 0, 0, 0.3) 75%, rgba(0, 0, 0, 0) 100%);
 }
 
-.hero-bg-shape {
-  display: none;
+.hero-bg-col-1,
+.hero-bg-col-2 {
+  text-align: left;
 }
 
-@keyframes scroll-up {
+.hero-bg-col-1 {
+  animation: scroll-up-1 40s linear infinite;
+}
+
+.hero-bg-col-2 {
+  animation: scroll-up-2 48s linear infinite;
+}
+
+@keyframes scroll-up-1 {
   0% {
     transform: translateY(0);
   }
   100% {
     transform: translateY(-50%);
   }
+}
+
+@keyframes scroll-up-2 {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-50%);
+  }
+}
+
+.hero-bg-shape {
+  display: none;
 }
 
 .hero-content {
@@ -188,10 +211,11 @@
   }
 
   .hero-bg-sphere {
-    width: 300px;
-    height: 300px;
-    top: -100px;
-    right: -50px;
+    width: 90%;
+    left: 5%;
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding-left: 12px;
   }
 
   .hero-bg-shape-1 {
