@@ -187,7 +187,8 @@ code:not(pre *) {
   line-height: var(--subtitulo-line-height);
   margin: 0 0 16px;
   position: relative;
-  display: inline-block;
+  display: block;
+  text-align: center;
 
   &::after {
     content: '';
@@ -202,6 +203,8 @@ code:not(pre *) {
 }
 
 .subtitulo--left {
+  text-align: left;
+
   &::after {
     left: 0;
     transform: none;
