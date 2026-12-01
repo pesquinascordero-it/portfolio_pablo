@@ -128,7 +128,15 @@ public class AforoEstadio {
   return (
     <section className="home-hero">
       <div className="hero-background" aria-hidden="true">
-        <div className="hero-bg-sphere">
+        <div className="hero-bg-column hero-bg-col-1">
+          {codeBackground}
+          {codeBackground}
+        </div>
+        <div className="hero-bg-column hero-bg-col-2">
+          {codeBackground}
+          {codeBackground}
+        </div>
+        <div className="hero-bg-column hero-bg-col-3">
           {codeBackground}
           {codeBackground}
         </div>
