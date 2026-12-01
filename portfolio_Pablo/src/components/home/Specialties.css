@@ -1,11 +1,12 @@
 .specialties-section {
   position: relative;
-  padding: 80px 20px;
+  padding: 48px 20px;
   background: var(--bg);
+  scroll-margin-top: 80px;
 }
 
 .specialties-title {
-  margin: 0 0 60px 0;
+  margin: 0 0 24px 0;
   z-index: 1;
   padding-bottom: 16px;
 }
@@ -23,13 +24,13 @@
 
 .specialty-card {
   --line-color: #4fd1e0;
-  padding: 40px;
+  padding: 32px;
   border-right: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
   background: var(--surface);
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 16px;
   transition: all 0.3s ease;
   opacity: 0;
   animation: fadeInUp 0.6s ease-out forwards;
@@ -110,6 +111,7 @@
 
 .specialty-description-tags {
   opacity: 0.6;
+  text-transform: none;
 }
 
 .tag-open {
