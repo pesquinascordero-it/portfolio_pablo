@@ -193,13 +193,23 @@ print(f'Random Forest Score: {rf.score(X, y):.4f}')`
         </div>
       </div>
 
-      <div className="hero-scroll-indicator">
-        <svg className="scroll-icon" width="20" height="32" viewBox="0 0 20 32" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-          <rect x="4" y="2" width="12" height="18" rx="6" ry="2" />
-          <circle className="scroll-wheel" cx="10" cy="8" r="1.5" fill="currentColor" />
+      <button
+        className="hero-scroll-button"
+        onClick={() => {
+          const target = document.getElementById('especialidades');
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth' });
+          }
+        }}
+        aria-label="Desplazarse a la siguiente sección"
+      >
+        <svg className="scroll-capsule" width="28" height="52" viewBox="0 0 28 52" fill="none" aria-hidden="true">
+          <rect x="1" y="1" width="26" height="50" rx="13" ry="13" stroke="#c9c8d2" strokeWidth="2" />
+          <g className="scroll-arrow">
+            <path d="M14 12 L18 18 L10 18 Z" fill="#ff7a59" />
+          </g>
         </svg>
-        <span>Desplázate</span>
-      </div>
+      </button>
     </section>
   )
 }
