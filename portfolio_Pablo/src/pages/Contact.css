@@ -197,14 +197,6 @@
     letter-spacing: 0.08em;
     color: var(--neon-cyan);
     text-transform: lowercase;
-
-    code {
-      font: 500 11px var(--mono);
-      color: var(--neon-cyan);
-      background: none;
-      padding: 0;
-      border-radius: 0;
-    }
   }
 
   input,

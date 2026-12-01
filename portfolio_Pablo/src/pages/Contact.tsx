@@ -1,4 +1,4 @@
-import { useState, useRef, type ChangeEvent, type FormEvent } from 'react'
+import { useEffect, useState, useRef, type ChangeEvent, type FormEvent } from 'react'
 import { profile } from '../data/cv'
 import './Contact.css'
 
@@ -83,12 +83,22 @@ function Contact() {
   const [status, setStatus] = useState<Status>('idle')
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({})
   const [serverError, setServerError] = useState('')
+  const [visibleLines, setVisibleLines] = useState(10)
   const messageLength = values.message.length
   const maxLength = 5000
   const textareaRef = useRef<HTMLTextAreaElement>(null)
   const lineNumbersRef = useRef<HTMLDivElement>(null)
   const minRows = 10
   const maxRows = 20
+
+  // Initialize textarea height on mount
+  useEffect(() => {
+    if (textareaRef.current) {
+      const textarea = textareaRef.current
+      const lineHeight = parseInt(window.getComputedStyle(textarea).lineHeight)
+      textarea.style.height = `${minRows * lineHeight}px`
+    }
+  }, [])
 
   function handleChange(event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) {
     const { name, value } = event.target
@@ -109,6 +119,9 @@ function Contact() {
       const finalRows = Math.min(Math.max(rows, minRows), maxRows)
       const finalHeight = finalRows * lineHeight
       textarea.style.height = `${finalHeight}px`
+
+      // Update visible line numbers: show at least minRows, grow up to maxRows
+      setVisibleLines(Math.max(finalRows, minRows))
 
       // Sync line numbers scroll with textarea scroll
       if (lineNumbersRef.current) {
@@ -208,7 +221,7 @@ function Contact() {
             {/* Name and Email in same row */}
             <div className="form-row">
               <div className="form-field">
-                <label htmlFor="name"><code>nombre:</code></label>
+                <label htmlFor="name">nombre:</label>
                 <input
                   id="name"
                   name="name"
@@ -221,7 +234,7 @@ function Contact() {
               </div>
 
               <div className="form-field">
-                <label htmlFor="email"><code>email:</code></label>
+                <label htmlFor="email">email:</label>
                 <input
                   id="email"
                   name="email"
@@ -236,7 +249,7 @@ function Contact() {
 
             {/* Subject - full width */}
             <div className="form-field">
-              <label htmlFor="subject"><code>asunto:</code></label>
+              <label htmlFor="subject">asunto:</label>
               <input
                 id="subject"
                 name="subject"
@@ -250,10 +263,10 @@ function Contact() {
 
             {/* Message - with line numbers */}
             <div className="form-field">
-              <label htmlFor="message"><code>mensaje:</code></label>
+              <label htmlFor="message">mensaje:</label>
               <div className="textarea-wrapper">
                 <div className="textarea-line-numbers" ref={lineNumbersRef} aria-hidden="true">
-                  {Array.from({ length: maxRows }, (_, i) => i + 1).map(num => (
+                  {Array.from({ length: visibleLines }, (_, i) => i + 1).map(num => (
                     <div key={num} className="line-number">{num}</div>
                   ))}
                 </div>
