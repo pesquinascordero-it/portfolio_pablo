@@ -43,10 +43,8 @@
 }
 
 .cta-text {
-  font: 500 1rem var(--mono);
   color: var(--text);
   margin: 0;
-  line-height: 1.6;
 }
 
 .cta-buttons {

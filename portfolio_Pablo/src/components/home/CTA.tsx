@@ -42,7 +42,7 @@ function CTA() {
       <div className="cta-container">
         <div className="cta-content">
           <h2 className="cta-title subtitulo">¿Hablamos?</h2>
-          <p className="cta-text">¿Tienes una oferta o un proyecto en el que pueda ayudar? Escríbeme.</p>
+          <p className="cta-text texto">¿Tienes una oferta o un proyecto en el que pueda ayudar? Escríbeme.</p>
         </div>
         <div className="cta-buttons">
           {buttons.map((btn) => {

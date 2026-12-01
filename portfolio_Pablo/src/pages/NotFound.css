@@ -13,15 +13,11 @@
 }
 
 .notfound-title {
-  font: 800 clamp(3.5rem, 10vw, 6rem) var(--heading);
   color: var(--neon-cyan);
   margin: 0 0 8px 0;
-  line-height: 1;
-  letter-spacing: -0.02em;
 }
 
 .notfound-subtitle {
-  font: 500 1.1rem var(--sans);
   color: var(--text);
   margin: 0;
   opacity: 0.8;

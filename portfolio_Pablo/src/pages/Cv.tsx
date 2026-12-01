@@ -40,7 +40,7 @@ function Cv() {
             <img src={pabloImg} alt="Pablo Esquinas Cordero" className="cv-photo" />
           </div>
           <div className="cv-header-content">
-            <h1 className="cv-name">{profile.name}</h1>
+            <h1 className="cv-name subtitulo subtitulo--left">{profile.name}</h1>
             <p className="cv-role">{profile.role}</p>
             <address className="cv-contact-row">
               <span className="cv-contact-item">
@@ -65,17 +65,17 @@ function Cv() {
 
       {/* 2. PERFIL */}
       <section className="cv-section">
-        <h3 className="cv-section-title">Perfil profesional</h3>
-        <p className="cv-profile-text">{profile.summary}</p>
+        <h3 className="cv-section-title subtitulo subtitulo--left">Perfil profesional</h3>
+        <p className="cv-profile-text texto">{profile.summary}</p>
       </section>
 
       {/* 3. FORMACIÓN E IDIOMAS */}
       <section className="cv-section">
-        <h3 className="cv-section-title">Formación e Idiomas</h3>
+        <h3 className="cv-section-title subtitulo subtitulo--left">Formación e Idiomas</h3>
         {education.map((item) => (
           <div key={item.title} className="cv-edu-item">
             <div className="cv-edu-main">
-              <h4 className="cv-item-title">{item.title}</h4>
+              <h4 className="cv-item-title subtitulo-2">{item.title}</h4>
               <p className="cv-item-org">{item.institution}</p>
             </div>
             <span className="cv-item-period">{item.period}</span>
@@ -93,7 +93,7 @@ function Cv() {
 
       {/* 4. HABILIDADES */}
       <section className="cv-section">
-        <h3 className="cv-section-title">Habilidades técnicas</h3>
+        <h3 className="cv-section-title subtitulo subtitulo--left">Habilidades técnicas</h3>
         <div className="cv-skills-table">
           {skills.map((group) => (
             <div key={group.category} className="cv-skills-row">
@@ -110,7 +110,7 @@ function Cv() {
 
       {/* 5. EXPERIENCIA */}
       <section className="cv-section">
-        <h3 className="cv-section-title">Experiencia profesional</h3>
+        <h3 className="cv-section-title subtitulo subtitulo--left">Experiencia profesional</h3>
         <div className="cv-timeline">
           {experience.map((job) => (
             <div key={job.period} className="cv-timeline-item">
@@ -118,7 +118,7 @@ function Cv() {
               <div className="cv-job-body">
                 <div className="cv-job-band">
                   <div>
-                    <h4 className="cv-job-title">{job.role}</h4>
+                    <h4 className="cv-job-title subtitulo-2">{job.role}</h4>
                     <p className="cv-job-company">{job.company} · {job.type}</p>
                   </div>
                   <span className="cv-job-period-band">{job.period}</span>
@@ -126,7 +126,7 @@ function Cv() {
                 <p className="cv-job-location">{job.location}</p>
                 <ul className="cv-bullets">
                   {job.bullets.map((bullet) => (
-                    <li key={bullet}>{bullet}</li>
+                    <li key={bullet} className="texto">{bullet}</li>
                   ))}
                 </ul>
               </div>
@@ -137,12 +137,12 @@ function Cv() {
 
       {/* 6. PROYECTOS */}
       <section className="cv-section">
-        <h3 className="cv-section-title">Proyectos</h3>
+        <h3 className="cv-section-title subtitulo subtitulo--left">Proyectos</h3>
         <div className="cv-projects-list">
           {cvProjects.map((project) => (
             <div key={project.title} className="cv-project-item">
               <div className="cv-project-header">
-                <h4 className="cv-item-title">{project.title}</h4>
+                <h4 className="cv-item-title subtitulo-2">{project.title}</h4>
                 <span className={`cv-project-badge cv-project-badge--${project.type === 'Personal' ? 'personal' : 'academic'}`}>
                   {project.type}
                 </span>
@@ -154,7 +154,7 @@ function Cv() {
               </ul>
               <ul className="cv-bullets">
                 {project.bullets.map((bullet) => (
-                  <li key={bullet}>{bullet}</li>
+                  <li key={bullet} className="texto">{bullet}</li>
                 ))}
               </ul>
               {(project.repo || project.demo || project.slug) && (

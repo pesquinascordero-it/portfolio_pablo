@@ -51,7 +51,7 @@ function ProjectDetail() {
           })}
         </time>
 
-        <h1 className="project-detail-title">{project.title}</h1>
+        <h1 className="project-detail-title subtitulo subtitulo--left">{project.title}</h1>
 
         <div className="project-detail-meta">
           <span className="project-detail-category">{project.category}</span>

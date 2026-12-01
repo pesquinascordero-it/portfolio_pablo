@@ -11,9 +11,6 @@
   scroll-margin-top: 96px; /* navbar ~80px + 16px */
   margin-top: 2.5rem;
   margin-bottom: 0.75rem;
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: var(--text-h);
 }
 
 .project-content h2:first-child {
@@ -24,9 +21,10 @@
   scroll-margin-top: 96px;
   margin-top: 1.75rem;
   margin-bottom: 0.5rem;
-  font-size: 1.2rem;
-  font-weight: 600;
-  color: var(--text-h);
+}
+
+.project-content-h3-small {
+  font-size: 1.28rem !important;
 }
 
 /* Párrafos */
@@ -263,12 +261,10 @@
 
   .project-content h2 {
     margin-top: 36px;
-    font-size: 1.5rem;
   }
 
   .project-content h3 {
     margin-top: 24px;
-    font-size: 1.1rem;
   }
 
   .project-content pre {

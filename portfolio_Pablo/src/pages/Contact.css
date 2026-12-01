@@ -20,29 +20,15 @@
   gap: 16px;
 
   h1 {
-    font: 800 clamp(2rem, 3vw, 2.6rem) var(--heading);
-    color: var(--text-h);
     margin: 0;
     padding-bottom: 16px;
     position: relative;
-
-    &::after {
-      content: '';
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 40px;
-      height: 3px;
-      background: #ff7a59;
-    }
   }
 }
 
 .contact-intro {
-  font: 400 1rem var(--mono);
   color: var(--text);
   margin: 0;
-  line-height: 1.6;
   max-width: 100%;
 }
 

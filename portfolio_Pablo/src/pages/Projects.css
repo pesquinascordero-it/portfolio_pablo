@@ -7,27 +7,11 @@
   padding: 60px 20px;
 
   h1 {
-    font: 800 clamp(2rem, 3vw, 2.6rem) var(--heading);
-    color: var(--text-h);
     margin: 0 0 8px 0;
-    position: relative;
-    padding-bottom: 16px;
-
-    &::after {
-      content: '';
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 60px;
-      height: 2px;
-      background: linear-gradient(90deg, var(--neon-pink), var(--neon-cyan));
-    }
   }
 }
 
 .projects-subtitle {
-  font: 500 1rem var(--sans);
-  color: var(--text);
   margin: 0;
   opacity: 0.8;
 }
@@ -116,13 +100,6 @@
 
 /* Contador */
 .projects-counter {
-  font: 13px/1 var(--sans);
-  color: var(--text);
-}
-
-/* Contador */
-.projects-counter {
-  font: 12px var(--mono);
   color: var(--text);
 }
 
@@ -263,18 +240,15 @@
 }
 
 .project-card-title {
-  font: 700 1.1rem var(--heading);
   color: var(--text-h);
   margin: 0;
   line-height: 1.3;
 }
 
 .project-card-summary {
-  font: 14px var(--sans);
   color: var(--text);
   margin: 0;
   flex-grow: 1;
-  line-height: 1.5;
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;

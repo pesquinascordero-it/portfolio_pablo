@@ -55,11 +55,11 @@ function Specialties() {
               </div>
             </div>
             <div className="specialty-description-wrapper">
-              <div className="specialty-description-tags">
+              <div className="specialty-description-tags detalle">
                 <span className="tag-open">&lt;h3&gt;</span>
               </div>
-              <p className="specialty-description">{specialty.description}</p>
-              <div className="specialty-description-tags">
+              <p className="specialty-description texto">{specialty.description}</p>
+              <div className="specialty-description-tags detalle">
                 <span className="tag-close">&lt;/h3&gt;</span>
               </div>
             </div>

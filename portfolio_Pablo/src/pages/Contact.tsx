@@ -126,8 +126,8 @@ function Contact() {
     <section className="contact-page">
       <div className="contact-container">
         <header className="contact-header">
-          <h1>Contacto</h1>
-          <p className="contact-intro">¿Tienes una oferta o un proyecto en el que pueda ayudar? Escríbeme por el formulario o por cualquiera de estos canales.</p>
+          <h1 className="subtitulo subtitulo--left">Contacto</h1>
+          <p className="contact-intro texto">¿Tienes una oferta o un proyecto en el que pueda ayudar? Escríbeme por el formulario o por cualquiera de estos canales.</p>
         </header>
 
         {/* Contact cards in a 2x2 grid */}

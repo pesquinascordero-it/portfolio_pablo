@@ -148,8 +148,8 @@ function NotFound() {
   return (
     <div className="notfound-container">
       <div className="notfound-header">
-        <p className="notfound-title">404</p>
-        <p className="notfound-subtitle">Esta no es la clase de ballet.</p>
+        <p className="notfound-title subtitulo">404</p>
+        <p className="notfound-subtitle texto">Esta no es la clase de ballet.</p>
       </div>
 
       <div className="terminal-window">

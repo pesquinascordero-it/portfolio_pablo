@@ -44,10 +44,10 @@ export function ProjectContent({ markdown, onHeadingsExtracted }: ProjectContent
         components={{
           h1: () => null, // Oculta el título del proyecto (ya está en la cabecera)
           h2: ({ node, children, ...props }) => (
-            <h2 id={slugify(String(children))} {...props}>{children}</h2>
+            <h2 id={slugify(String(children))} className="subtitulo-2" {...props}>{children}</h2>
           ),
           h3: ({ node, children, ...props }) => (
-            <h3 id={slugify(String(children))} {...props}>{children}</h3>
+            <h3 id={slugify(String(children))} className="subtitulo-2 project-content-h3-small" {...props}>{children}</h3>
           ),
           code: ({ node, className, children, ...props }) => (
             <code className={className ? undefined : 'inline-code'} {...props}>

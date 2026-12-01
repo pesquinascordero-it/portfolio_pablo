@@ -85,8 +85,8 @@ function Projects() {
 
   return (
     <main className="projects-page">
-      <h1>Proyectos</h1>
-      <p className="projects-subtitle">Una selección de mis trabajos más recientes</p>
+      <h1 className="subtitulo subtitulo--left">Proyectos</h1>
+      <p className="projects-subtitle texto">Una selección de mis trabajos más recientes</p>
 
       {/* Buscador */}
       <div className="projects-search-container">
@@ -171,8 +171,8 @@ function Projects() {
                   </time>
                 </div>
 
-                <h2 className="project-card-title">{project.title}</h2>
-                <p className="project-card-summary">{project.summary}</p>
+                <h2 className="project-card-title subtitulo-2">{project.title}</h2>
+                <p className="project-card-summary texto">{project.summary}</p>
 
                 <footer className="project-card-footer">{project.tools.join(' · ')}</footer>
               </div>
