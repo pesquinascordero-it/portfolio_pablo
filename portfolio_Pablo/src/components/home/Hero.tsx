@@ -92,71 +92,92 @@ function Hero() {
     }
   }, [])
 
-  const codeBackgroundLeft = `
-@Service
+  const codeBackground = `
+@Service @Slf4j
 public class CompraService {
-  private final AforoEstadio aforo;
-  private final CarritoCompra carrito;
-  public RespuestaCompra comprar(Usuario user) {
-    boolean vendida = aforo.venderButaca();
-    if (!vendida) {
-      throw new ButacasAgotadasException();
-    }
-    return carrito.registrarCompra(user);
+  private final AforoEstadio aforo;    private final CarritoCompra carrito;    private final AuditLogger auditLog;
+  public RespuestaCompra comprar(Usuario user, Evento evento) throws ButacasAgotadasException {
+    boolean vendida = aforo.venderButaca(evento.getId());
+    if (!vendida) throw new ButacasAgotadasException("No hay butacas disponibles para este evento");
+    return carrito.registrarCompra(user, evento);
   }
 }
 
 @Component @Transactional
 public class AforoEstadio {
   private static volatile int butacas = 5000;
-  public synchronized boolean venderButaca() {
+  private final BibliotecaRepository repo;    private final TransactionManager txManager;
+  public synchronized boolean venderButaca(Long eventoId) {
     if (butacas > 0) {
       butacas--;
-      auditLog.registrar('VENTA');
+      repo.decrementarDisponibles(eventoId);
+      auditLog.registrar("VENTA", eventoId);
       return true;
     }
     return false;
   }
-}`
+}
 
-  const codeBackgroundRight = `
-app.get('/aforo/:evento', async (req, res) => {
-  try {
-    const libres = await biblioteca
-      .getAforoDisponible(req.params.evento);
-    const eventos = await db.query(
-      'SELECT * FROM eventos WHERE activo = true'
-    );
-    res.json({
-      disponible: libres,
-      totalEventos: eventos.length
-    });
-  } catch (error) {
-    res.status(500).json({ error: error.message });
+@RestController @RequestMapping("/api/eventos")
+public class EventoController {
+  @GetMapping("/{id}")
+  public ResponseEntity<Evento> getEvento(@PathVariable Long id) {
+    return ResponseEntity.ok(eventoService.findById(id));
   }
+}
+
+app.get('/eventos/:id/aforo', async (req, res) => {
+  const libres = await biblioteca.getAforoDisponible(req.params.id);
+  const evento = await db.query('SELECT * FROM eventos WHERE id = ? AND activo = true', [req.params.id]);
+  res.json({ disponible: libres, evento: evento, timestamp: Date.now() });
+});
+
+app.post('/biblioteca/libros', authenticate, async (req, res) => {
+  const { titulo, autor, isbn } = req.body;
+  if (!titulo || !autor) return res.status(400).json({ error: 'Faltan campos requeridos' });
+  const libro = await Libro.create({ titulo, autor, isbn, createdAt: new Date() });
+  auditLog.info(\`Libro creado: \${libro.id}\`);
+  res.status(201).json(libro);
 });
 
 class GestorPruebas:
     def ejecutar_test(self, caso_prueba):
         try:
             resultado = self.motor.ejecuta(caso_prueba)
-            self.logger.info(f'Test completado')
-            return resultado.exito and resultado.tiempo < 5000
-        except Exception as e:
-            self.logger.error(f'Error: {e}')`
+            assert resultado.exito, f'Test {caso_prueba.id} falló'
+            assert resultado.tiempo < 5000, f'Test tardó {resultado.tiempo}ms'
+            return True
+        except AssertionError as e:
+            self.logger.error(f'Assertion: {str(e)}')
+            return False
+
+class AppiumTest(unittest.TestCase):
+    def setUp(self):
+        caps = { "browserName": "chrome", "os": "windows", "browserstack.local": True }
+        self.driver = webdriver.Remote(command_executor=BROWSERSTACK_URL, desired_capabilities=caps)
+    def test_compra_flujo(self):
+        self.driver.get(APP_URL)
+        evento = self.driver.find_element(By.ID, 'evento-1')
+        evento.click()
+        precio = self.driver.find_element(By.CLASS_NAME, 'precio').text
+        assert 'EUR' in precio
+
+import pandas as pd    from sklearn.ensemble import RandomForestClassifier    from xgboost import XGBClassifier
+df = pd.read_csv('datos_genomicos.csv')
+X = df.drop('alt_presente', axis=1)
+y = df['alt_presente']
+rf = RandomForestClassifier(n_estimators=100, max_depth=15, random_state=42)
+xgb = XGBClassifier(learning_rate=0.1, n_estimators=200, max_depth=7)
+rf.fit(X, y)
+xgb.fit(X, y)
+print(f'Random Forest Score: {rf.score(X, y):.4f}')`
 
   return (
     <section className="home-hero">
       <div className="hero-background" aria-hidden="true">
         <div className="hero-bg-sphere">
-          <div className="hero-bg-col-1">
-            {codeBackgroundLeft}
-            {codeBackgroundLeft}
-          </div>
-          <div className="hero-bg-col-2">
-            {codeBackgroundRight}
-            {codeBackgroundRight}
-          </div>
+          {codeBackground}
+          {codeBackground}
         </div>
       </div>
 
