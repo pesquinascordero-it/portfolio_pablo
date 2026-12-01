@@ -86,21 +86,35 @@ function Projects() {
   return (
     <main className="projects-page">
       <h1 className="subtitulo subtitulo--left">Proyectos</h1>
-      <p className="projects-subtitle texto">Una selección de mis trabajos más recientes</p>
 
       {/* Buscador */}
       <div className="projects-search-container">
         <label htmlFor="projects-search" className="sr-only">
           Buscar proyectos
         </label>
-        <input
-          id="projects-search"
-          type="text"
-          placeholder="Buscar proyectos..."
-          value={localSearch}
-          onChange={(e) => handleSearchChange(e.target.value)}
-          className="projects-search-input"
-        />
+        <div className="projects-search-wrapper">
+          <input
+            id="projects-search"
+            type="search"
+            placeholder="Buscar proyectos..."
+            value={localSearch}
+            onChange={(e) => handleSearchChange(e.target.value)}
+            className="projects-search-input"
+          />
+          <svg
+            className="projects-search-icon"
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            aria-hidden="true"
+          >
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.35-4.35" />
+          </svg>
+        </div>
       </div>
 
       {/* Filtro de texto con contador */}
