@@ -1,4 +1,4 @@
-import { useState, type ChangeEvent, type FormEvent } from 'react'
+import { useState, useRef, type ChangeEvent, type FormEvent } from 'react'
 import { profile } from '../data/cv'
 import './Contact.css'
 
@@ -85,10 +85,43 @@ function Contact() {
   const [serverError, setServerError] = useState('')
   const messageLength = values.message.length
   const maxLength = 5000
+  const textareaRef = useRef<HTMLTextAreaElement>(null)
+  const lineNumbersRef = useRef<HTMLDivElement>(null)
+  const minRows = 10
+  const maxRows = 20
 
   function handleChange(event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) {
     const { name, value } = event.target
     setValues((prev) => ({ ...prev, [name]: value }))
+
+    // Auto-grow textarea if it's the message field
+    if (name === 'message' && textareaRef.current) {
+      const textarea = textareaRef.current
+      // Reset height to calculate scrollHeight correctly
+      textarea.style.height = 'auto'
+
+      // Calculate how many rows are needed
+      const lineHeight = parseInt(window.getComputedStyle(textarea).lineHeight)
+      const scrollHeight = textarea.scrollHeight
+      const rows = Math.ceil(scrollHeight / lineHeight)
+
+      // Apply height: minimum of minRows, maximum of maxRows
+      const finalRows = Math.min(Math.max(rows, minRows), maxRows)
+      const finalHeight = finalRows * lineHeight
+      textarea.style.height = `${finalHeight}px`
+
+      // Sync line numbers scroll with textarea scroll
+      if (lineNumbersRef.current) {
+        lineNumbersRef.current.scrollTop = textarea.scrollTop
+      }
+    }
+  }
+
+  // Sync line numbers scroll when textarea scrolls (if it exceeds maxRows)
+  function handleTextareaScroll() {
+    if (textareaRef.current && lineNumbersRef.current) {
+      lineNumbersRef.current.scrollTop = textareaRef.current.scrollTop
+    }
   }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -219,18 +252,20 @@ function Contact() {
             <div className="form-field">
               <label htmlFor="message"><code>mensaje:</code></label>
               <div className="textarea-wrapper">
-                <div className="textarea-line-numbers" aria-hidden="true">
-                  {Array.from({ length: 20 }, (_, i) => i + 1).map(num => (
+                <div className="textarea-line-numbers" ref={lineNumbersRef} aria-hidden="true">
+                  {Array.from({ length: maxRows }, (_, i) => i + 1).map(num => (
                     <div key={num} className="line-number">{num}</div>
                   ))}
                 </div>
                 <textarea
+                  ref={textareaRef}
                   id="message"
                   name="message"
-                  rows={6}
+                  rows={minRows}
                   placeholder="Escribe tu mensaje…"
                   value={values.message}
                   onChange={handleChange}
+                  onScroll={handleTextareaScroll}
                 />
               </div>
               {fieldErrors.message && <p className="form-error">{fieldErrors.message}</p>}
