@@ -2,7 +2,7 @@
 // Los valores entre corchetes son pendientes por completar.
 
 export const profile = {
-  name: 'Pablo Esquinas Cordero',
+  name: 'Pablo Esquinas',
   role: 'Desarrollador Backend Junior',
   location: 'Madrid, España',
   summary:

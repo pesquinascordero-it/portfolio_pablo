@@ -46,7 +46,11 @@
 }
 
 .cv-name {
-  margin: 0;
+  margin: 0 0 8px 0;
+
+  &::after {
+    display: none;
+  }
 }
 
 .cv-role {
@@ -111,7 +115,8 @@
 }
 
 .cv-item-org {
-  font: 400 0.9rem / 1.4 var(--sans);
+  font-size: 0.9rem;
+  line-height: 1.4;
   color: var(--text);
   margin: 2px 0 0;
 }
@@ -144,7 +149,8 @@
 
 /* ── IDIOMAS ── */
 .cv-languages-row {
-  font: 0.9rem / 1.5 var(--sans);
+  font-size: 0.9rem;
+  line-height: 1.5;
   color: var(--text);
   margin: 8px 0 0;
 }
@@ -223,15 +229,7 @@
 }
 
 .cv-timeline-dot {
-  position: absolute;
-  left: -7px;
-  top: 4px;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: var(--neon-cyan);
-  box-shadow: var(--glow-cyan);
-  border: 2px solid var(--bg);
+  display: none;
 }
 
 .cv-job-body {
@@ -272,8 +270,7 @@
 }
 
 .cv-job-location {
-  font: italic 13px var(--sans);
-  color: var(--text);
+  font-style: italic;
   opacity: 0.7;
   margin: 0 0 8px;
 }

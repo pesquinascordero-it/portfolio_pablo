@@ -123,7 +123,7 @@ function Cv() {
                   </div>
                   <span className="cv-job-period-band">{job.period}</span>
                 </div>
-                <p className="cv-job-location">{job.location}</p>
+                <p className="cv-job-location texto">{job.location}</p>
                 <ul className="cv-bullets">
                   {job.bullets.map((bullet) => (
                     <li key={bullet} className="texto">{bullet}</li>
