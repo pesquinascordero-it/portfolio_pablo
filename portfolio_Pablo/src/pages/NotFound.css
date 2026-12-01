@@ -129,22 +129,12 @@
   padding: 0;
   outline: none;
   flex: 1;
-  caret-color: transparent;
+  caret-color: #ff7a59;
 }
 
 .terminal-input::placeholder {
   color: var(--text);
   opacity: 0.5;
-}
-
-.cursor {
-  display: inline-block;
-  width: 8px;
-  height: 1em;
-  background: var(--neon-coral, #ff7a59);
-  animation: blink 1s infinite;
-  flex-shrink: 0;
-  margin-left: -4px;
 }
 
 @keyframes blink {
