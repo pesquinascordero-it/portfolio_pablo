@@ -129,8 +129,7 @@
   transition: all 0.3s ease-out;
 }
 
-.hero-scroll-button:hover rect,
-.hero-scroll-button:focus-visible rect {
+.hero-scroll-button:hover .capsule-stroke {
   stroke: var(--neon-cyan);
 }
 
@@ -139,31 +138,103 @@
   outline-offset: 4px;
 }
 
-.scroll-capsule {
-  display: block;
+.scroll-animation {
+  width: 60px;
+  height: 60px;
 }
 
-.scroll-arrow {
-  animation: arrow-bounce 1.6s ease-in-out infinite;
-  transform-origin: center;
+.capsule-stroke {
+  stroke-dasharray: 1;
+  animation: draw-capsule 5s ease-in-out infinite;
 }
 
-@keyframes arrow-bounce {
+.wheel-stroke {
+  stroke-dasharray: 1;
+  animation: draw-wheel 5s ease-in-out infinite, move-wheel 5s ease-in-out infinite;
+}
+
+.arrow-stroke {
+  stroke-dasharray: 1;
+  animation: draw-arrow 5s ease-in-out infinite;
+}
+
+@keyframes draw-capsule {
   0% {
-    opacity: 0;
-    transform: translateY(-8px);
+    stroke-dashoffset: 1;
   }
-  10% {
-    opacity: 1;
-    transform: translateY(0);
+  16% {
+    stroke-dashoffset: 0;
   }
-  90% {
-    opacity: 1;
-    transform: translateY(14px);
+  67% {
+    stroke-dashoffset: 0;
+  }
+  80% {
+    stroke-dashoffset: 1;
   }
   100% {
-    opacity: 0;
-    transform: translateY(14px);
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes draw-wheel {
+  0% {
+    stroke-dashoffset: 1;
+  }
+  13% {
+    stroke-dashoffset: 1;
+  }
+  22% {
+    stroke-dashoffset: 0;
+  }
+  67% {
+    stroke-dashoffset: 0;
+  }
+  80% {
+    stroke-dashoffset: 1;
+  }
+  100% {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes move-wheel {
+  0%,
+  21% {
+    transform: translateY(0);
+  }
+  25% {
+    transform: translateY(8px);
+  }
+  30% {
+    transform: translateY(0);
+  }
+  37% {
+    transform: translateY(8px);
+  }
+  44%,
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes draw-arrow {
+  0% {
+    stroke-dashoffset: 1;
+  }
+  22% {
+    stroke-dashoffset: 1;
+  }
+  32% {
+    stroke-dashoffset: 0;
+  }
+  60% {
+    stroke-dashoffset: 0;
+  }
+  67% {
+    stroke-dashoffset: 1;
+  }
+  100% {
+    stroke-dashoffset: 1;
   }
 }
 
@@ -172,8 +243,20 @@
     animation: none;
   }
 
-  .scroll-arrow {
+  .capsule-stroke {
     animation: none;
+    stroke-dashoffset: 0;
+  }
+
+  .wheel-stroke {
+    animation: none;
+    stroke-dashoffset: 0;
+    transform: translateY(0);
+  }
+
+  .arrow-stroke {
+    animation: none;
+    stroke-dashoffset: 0;
   }
 
   .hero-scroll-button {

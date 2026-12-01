@@ -193,23 +193,29 @@ print(f'Random Forest Score: {rf.score(X, y):.4f}')`
         </div>
       </div>
 
-      <button
+      <a
+        href="#especialidades"
         className="hero-scroll-button"
-        onClick={() => {
+        onClick={(e) => {
+          e.preventDefault();
           const target = document.getElementById('especialidades');
           if (target) {
             target.scrollIntoView({ behavior: 'smooth' });
           }
         }}
-        aria-label="Desplazarse a la siguiente sección"
+        aria-label="Bajar a la siguiente sección"
       >
-        <svg className="scroll-capsule" width="28" height="52" viewBox="0 0 28 52" fill="none" aria-hidden="true">
-          <rect x="1" y="1" width="26" height="50" rx="13" ry="13" stroke="#c9c8d2" strokeWidth="2" />
-          <g className="scroll-arrow">
-            <path d="M14 12 L18 18 L10 18 Z" fill="#ff7a59" />
-          </g>
+        <svg className="scroll-animation" width="60" height="60" viewBox="0 0 72 72" fill="none" aria-hidden="true">
+          {/* Cápsula */}
+          <rect className="capsule-stroke" x="17.7" y="3.5" width="36" height="65" rx="18" ry="18" stroke="rgba(255,255,255,0.75)" strokeWidth="2" strokeLinecap="round" pathLength="1" />
+
+          {/* Rueda */}
+          <line className="wheel-stroke" x1="36" y1="14" x2="36" y2="24" stroke="rgba(255,255,255,0.75)" strokeWidth="2" strokeLinecap="round" pathLength="1" />
+
+          {/* Flecha */}
+          <polyline className="arrow-stroke" points="29.5,46 36,52.5 42.5,46" stroke="#ff7a59" strokeWidth="2" strokeLinecap="round" pathLength="1" />
         </svg>
-      </button>
+      </a>
     </section>
   )
 }
