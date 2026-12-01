@@ -7,9 +7,11 @@ const SUBTITLES = [
   'Ingeniero en Sistemas de Información',
 ]
 
-const CHAR_DELAY = 50
-const WORD_DURATION = 1500
-const DELETE_DELAY = 30
+// Timing constants for subtitle animation (in milliseconds)
+const CHAR_DELAY = 110 // Time per character while typing
+const WORD_DURATION = 2500 // Pause with complete phrase before deleting
+const DELETE_DELAY = 50 // Time per character while deleting
+const PAUSE_BEFORE_NEXT = 500 // Pause before starting to type next phrase
 const prefersReducedMotion = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 function Hero() {
@@ -78,7 +80,7 @@ function Hero() {
           state.isDeleting = false
           state.charIndex = 0
           state.subtitleIndex = (state.subtitleIndex + 1) % SUBTITLES.length
-          timeoutRef.current = setTimeout(scheduleNext, 300)
+          timeoutRef.current = setTimeout(scheduleNext, PAUSE_BEFORE_NEXT)
         }
       }
     }
