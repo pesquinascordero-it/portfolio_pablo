@@ -41,7 +41,7 @@ export const experience = [
     company: 'Acciona Tecnología y Servicios',
     type: 'Prácticas',
     period: 'Sep 2025 – Mar 2026',
-    location: 'Madrid · Apps de reserva de puestos y parking (web, Android, iOS)',
+    location: 'Madrid · App corporativa para empleados (web, Android, iOS)',
     bullets: [
       'Automaticé pruebas de regresión en Java con Appium y Cucumber, ejecutadas mediante Jenkins y BrowserStack.',
       'Monitoricé microservicios en AWS, detectando incidencias en picos de demanda y comunicándolas al equipo responsable.',
